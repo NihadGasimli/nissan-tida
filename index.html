@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIDA</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M4 36V20l6-4v20H4Z' fill='%230ea5e9'/%3E%3Cpath d='M12 36V14l6-4v26h-6Z' fill='%230284c7'/%3E%3Cpath d='M20 36V8l8 5v23h-8Z' fill='%230369a1'/%3E%3Cpath d='M30 36V15l6 4v17h-6Z' fill='%230284c7'/%3E%3Cpath d='M38 36V21l6 3v12h-6Z' fill='%230ea5e9'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <!-- Left: TİDA Logo -->
+      <a href="#top" class="site-logo" id="siteLogoBtn" aria-label="TİDA Əsas səhifə">
+        <svg class="site-logo__icon" viewBox="0 0 48 34" width="44" height="30" fill="none" aria-hidden="true">
+          <path d="M4 30V16l6-4v18H4Z" fill="#0ea5e9"/>
+          <path d="M12 30V10l6-4v24h-6Z" fill="#0284c7"/>
+          <path d="M20 30V4l8 5v21h-8Z" fill="#0369a1"/>
+          <path d="M30 30V11l6 4v15h-6Z" fill="#0284c7"/>
+          <path d="M38 30V17l6 3v10h-6Z" fill="#0ea5e9"/>
+        </svg>
+        <span class="site-logo__text">TİDA</span>
+      </a>
+
+      <!-- Center: Disclaimer -->
+      <div class="site-notice" role="note">
+        <span class="site-notice__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="#dc2626">
+            <path d="M12 3 2 20h20L12 3Zm0 5.5c.55 0 1 .45 1 1v4.5a1 1 0 1 1-2 0V9.5c0-.55.45-1 1-1Zm0 9.75a1.15 1.15 0 1 1 0-2.3 1.15 1.15 0 0 1 0 2.3Z"/>
+          </svg>
+        </span>
+        <p class="site-notice__text">
+          <strong>Diqqət!</strong> Bu sistem reallığı əks etdirmir, yalnız əyləncə və tanışlıq məqsədilə hazırlanmış demo interfeysdir.
+        </p>
+      </div>
+
+      <!-- Right: User Profile -->
+      <div class="site-user">
+        <span class="site-user__avatar" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38">
+            <defs>
+              <linearGradient id="avatarBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#334155"/>
+                <stop offset="100%" stop-color="#1e293b"/>
+              </linearGradient>
+            </defs>
+            <circle cx="20" cy="20" r="20" fill="url(#avatarBg)"/>
+            <circle cx="20" cy="15.5" r="6.5" fill="#e2e8f0"/>
+            <path d="M8.5 34c1.8-5.8 6.4-9 11.5-9s9.7 3.2 11.5 9" fill="#cbd5e1"/>
+          </svg>
+        </span>
+        <span class="site-user__name">FİLANKƏSOV FİLANKƏS</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <div class="dashboard-grid" id="dashboardView">
+      <!-- Left Column -->
+      <section class="left-column">
+        <!-- 6 Action / Status Cards -->
+        <div class="cards-grid">
+          <!-- Card 1: Satış tarixi -->
+          <article class="dash-card dash-card--green dash-card--disabled" data-title="Satış tarixi" aria-disabled="true" tabindex="-1">
+            <div class="dash-card__header">
+              <h2 class="dash-card__title">Satış tarixi</h2>
+              <span class="dash-card__icon dash-card__icon--plain" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="#0d8549">
+                  <path d="M12 3.2 2.5 10.7a.75.75 0 0 0 .47 1.33H5v7.72c0 .41.34.75.75.75h4.25v-5.5h4v5.5h4.25c.41 0 .75-.34.75-.75V12.03h2.03a.75.75 0 0 0 .47-1.33L12 3.2Z"/>
+                </svg>
+              </span>
+            </div>
+            <p class="dash-card__desc">
+              Güzəştli mənzillərin satışı 16.12.2026-cı il saat 11:00-dan etibarən 16.12.2026-cı il saat 13:00-dək davam edəcəkdir.
+            </p>
+          </article>
+
+          <!-- Card 2: Bildirişlər -->
+          <article class="dash-card dash-card--orange dash-card--disabled" data-title="Bildirişlər" aria-disabled="true" tabindex="-1">
+            <div class="dash-card__header">
+              <h2 class="dash-card__title">Bildirişlər</h2>
+              <span class="dash-card__icon dash-card__icon--plain" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="#f38221">
+                  <path d="M12 2.5a1.5 1.5 0 0 0-1.5 1.5v.42A6.5 6.5 0 0 0 5.5 10.7v4.06L3.9 16.9a.75.75 0 0 0 .6 1.2h15a.75.75 0 0 0 .6-1.2l-1.6-2.14V10.7A6.5 6.5 0 0 0 13.5 4.42V4A1.5 1.5 0 0 0 12 2.5Zm-2.5 17a2.5 2.5 0 0 0 5 0h-5Z"/>
+                </svg>
+              </span>
+            </div>
+            <p class="dash-card__desc">
+              Bildirişlərlə tanış olmaq üçün bu bölməyə daxil olun.
+            </p>
+          </article>
+
+          <!-- Card 3: Gözləmə/Mənzillər -->
+          <article class="dash-card dash-card--purple dash-card--disabled" data-title="Gözləmə / Mənzillər" aria-disabled="true" tabindex="-1">
+            <div class="dash-card__header">
+              <h2 class="dash-card__title">Gözləmə/<br />Mənzillər</h2>
+              <span class="dash-card__icon dash-card__icon--plain" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="#574bc9">
+                  <circle cx="6.2" cy="7.2" r="2.1"/>
+                  <path d="M3.2 12.2c0-1.35 1.1-2.3 2.75-2.3s2.75.95 2.75 2.3v2.5h-.9v4.3H4.1v-4.3h-.9v-2.5Z"/>
+                  <circle cx="12" cy="6.6" r="2.2"/>
+                  <path d="M8.8 11.8c0-1.45 1.2-2.5 3.2-2.5s3.2 1.05 3.2 2.5v2.7h-.95v4.5h-4.5v-4.5H8.8v-2.7Z"/>
+                  <circle cx="17.8" cy="7.2" r="2.1"/>
+                  <path d="M15.3 12.2c0-1.35 1.1-2.3 2.75-2.3s2.75.95 2.75 2.3v2.5h-.9v4.3h-3.7v-4.3h-.9v-2.5Z"/>
+                </svg>
+              </span>
+            </div>
+            <p class="dash-card__desc">
+              Gözləmə qaydasında mənzillərin seçimi 16.12.2026-cı il saat 12:00-dan etibarən 16.12.2026-cı il saat 13:00-dək davam edəcəkdir.
+            </p>
+          </article>
+
+          <!-- Card 4: İlkin razılıq qərarı -->
+          <article class="dash-card dash-card--navy dash-card--disabled" data-title="İlkin razılıq qərarı" aria-disabled="true" tabindex="-1">
+            <div class="dash-card__header">
+              <h2 class="dash-card__title">İlkin razılıq<br />qərarı</h2>
+              <span class="dash-card__icon dash-card__icon--boxed-navy" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                  <path d="M7.5 16.5 16.5 7.5" stroke="#182f60" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="7.5" cy="16.5" r="2.3" fill="#182f60"/>
+                  <circle cx="16.5" cy="7.5" r="2.3" fill="#182f60"/>
+                  <path d="M7.5 8.5v2.2m9 4.8v-2.2" stroke="#182f60" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="7.5" cy="7.5" r="1.7" fill="#182f60"/>
+                  <circle cx="16.5" cy="16.5" r="1.7" fill="#182f60"/>
+                </svg>
+              </span>
+            </div>
+            <p class="dash-card__desc">
+              İlkin razılıq qərarı ilə tanış olmaq üçün bu bölməyə daxil olun.
+            </p>
+          </article>
+
+          <!-- Card 5: Demo satış -->
+          <article class="dash-card dash-card--yellow" data-title="Demo satış" tabindex="0" role="button">
+            <div class="dash-card__header">
+              <h2 class="dash-card__title">Demo satış</h2>
+              <span class="dash-card__icon dash-card__icon--boxed-yellow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                  <rect x="4.5" y="4" width="11" height="14.5" rx="1.6" stroke="#eab308" stroke-width="1.7"/>
+                  <path d="M7.5 8.2h5M7.5 11.4h4M7.5 14.6h2.8" stroke="#eab308" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="16.5" cy="15.8" r="3.6" fill="#fffbeb" stroke="#eab308" stroke-width="1.6"/>
+                  <path d="M16.5 14.2v1.7l1 .9" stroke="#eab308" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <p class="dash-card__desc">
+              Sınaq (Demo) versiyaya keçmək üçün bu bölməyə daxil olun.
+            </p>
+          </article>
+
+          <!-- Card 6: Sorğular -->
+          <article class="dash-card dash-card--teal dash-card--disabled" data-title="Sorğular" aria-disabled="true" tabindex="-1">
+            <div class="dash-card__header">
+              <h2 class="dash-card__title">Sorğular</h2>
+              <span class="dash-card__icon dash-card__icon--boxed-teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                  <path d="M8 6.5v11M8 6.5l-2.3 2.3M8 6.5l2.3 2.3" stroke="#22b583" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M16 17.5v-11M16 17.5l-2.3-2.3M16 17.5l2.3-2.3" stroke="#22b583" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <p class="dash-card__desc">
+              Sorğularda iştirak etmək üçün bu bölməyə daxil olun.
+            </p>
+          </article>
+        </div>
+
+        <!-- Captcha Settings Card -->
+        <div class="captcha-settings-card">
+          <div class="captcha-settings-card__top">
+            <span class="captcha-settings-card__label">Captcha təsdiqi</span>
+            <label class="toggle-switch" title="Captcha-nı aç / bağla">
+              <input type="checkbox" id="captchaToggle" checked />
+              <span class="toggle-switch__slider" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="captcha-mode-row" id="captchaModeRow">
+            <span class="captcha-mode-row__label">Captcha növü:</span>
+            <div class="captcha-mode-options" role="radiogroup" aria-label="Captcha növü">
+              <label class="captcha-radio">
+                <input type="radio" name="captchaMode" value="today" checked />
+                <span>Günün tarixi</span>
+              </label>
+              <label class="captcha-radio">
+                <input type="radio" name="captchaMode" value="birth" />
+                <span>Doğum tarixi</span>
+              </label>
+            </div>
+
+            <div class="birth-date-wrap is-hidden" id="birthDateWrap">
+              <span class="birth-date-wrap__label">Doğum tarixiniz:</span>
+              <div class="birth-date-selects" id="birthDateSelects">
+                <select id="birthDaySelect" class="birth-date-select" aria-label="Doğum günü">
+                  <option value="" selected disabled hidden>Gün</option>
+                </select>
+                <select id="birthMonthSelect" class="birth-date-select birth-date-select--month" aria-label="Doğum ayı">
+                  <option value="" selected disabled hidden>Ay</option>
+                </select>
+                <select id="birthYearSelect" class="birth-date-select birth-date-select--year" aria-label="Doğum ili">
+                  <option value="" selected disabled hidden>İl</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <p class="captcha-settings-error is-hidden" id="captchaSettingsError" role="alert"></p>
+        </div>
+
+        <!-- Bottom Instructions Card -->
+        <div class="instructions-card">
+          <div class="instruction-row">
+            <div class="instruction-row__label">Satış modulu üzrə</div>
+            <button type="button" class="pill-btn pill-btn--video" data-action="video" data-topic="Satış modulu üzrə">
+              <span>Video təlimat</span>
+              <span class="pill-btn__play" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="11" height="11" fill="#ffffff">
+                  <path d="M5.2 3.6a.6.6 0 0 1 .9-.52l6.4 3.9a.6.6 0 0 1 0 1.04l-6.4 3.9a.6.6 0 0 1-.9-.52V3.6Z"/>
+                </svg>
+              </span>
+            </button>
+            <button type="button" class="pill-btn pill-btn--pdf" data-action="pdf" data-topic="Satış modulu üzrə">
+              <span class="pill-btn__pdf-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 22" width="16" height="18" fill="none">
+                  <path d="M3 2.5A1.5 1.5 0 0 1 4.5 1h7.38a1.5 1.5 0 0 1 1.06.44l3.62 3.62a1.5 1.5 0 0 1 .44 1.06V19.5A1.5 1.5 0 0 1 15.5 21h-11A1.5 1.5 0 0 1 3 19.5v-17Z" stroke="#d9534f" stroke-width="1.3"/>
+                  <path d="M12 1v4a1 1 0 0 0 1 1h4" stroke="#d9534f" stroke-width="1.2"/>
+                  <path d="M9.8 8.3c-.4 2.1-1.3 4.4-2.5 5.6-.6.6-1.4.4-1.3-.3.1-.8 1.5-1.5 3.6-2 1.8-.4 3.7-.3 4.3.3.5.5.1 1.2-.7 1.2-.9 0-2-.9-2.8-2.3-.7-1.2-.9-2.2-.6-2.5Z" stroke="#d9534f" stroke-width="1.15" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>İstifadə təlimatı</span>
+            </button>
+          </div>
+
+          <div class="instruction-row">
+            <div class="instruction-row__label">Gözləmə qaydasında mənzil<br />seçiminə dair</div>
+            <button type="button" class="pill-btn pill-btn--video" data-action="video" data-topic="Gözləmə qaydasında mənzil seçiminə dair">
+              <span>Video təlimat</span>
+              <span class="pill-btn__play" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="11" height="11" fill="#ffffff">
+                  <path d="M5.2 3.6a.6.6 0 0 1 .9-.52l6.4 3.9a.6.6 0 0 1 0 1.04l-6.4 3.9a.6.6 0 0 1-.9-.52V3.6Z"/>
+                </svg>
+              </span>
+            </button>
+            <button type="button" class="pill-btn pill-btn--pdf" data-action="pdf" data-topic="Gözləmə qaydasında mənzil seçiminə dair">
+              <span class="pill-btn__pdf-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 22" width="16" height="18" fill="none">
+                  <path d="M3 2.5A1.5 1.5 0 0 1 4.5 1h7.38a1.5 1.5 0 0 1 1.06.44l3.62 3.62a1.5 1.5 0 0 1 .44 1.06V19.5A1.5 1.5 0 0 1 15.5 21h-11A1.5 1.5 0 0 1 3 19.5v-17Z" stroke="#d9534f" stroke-width="1.3"/>
+                  <path d="M12 1v4a1 1 0 0 0 1 1h4" stroke="#d9534f" stroke-width="1.2"/>
+                  <path d="M9.8 8.3c-.4 2.1-1.3 4.4-2.5 5.6-.6.6-1.4.4-1.3-.3.1-.8 1.5-1.5 3.6-2 1.8-.4 3.7-.3 4.3.3.5.5.1 1.2-.7 1.2-.9 0-2-.9-2.8-2.3-.7-1.2-.9-2.2-.6-2.5Z" stroke="#d9534f" stroke-width="1.15" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>İstifadə təlimatı</span>
+            </button>
+          </div>
+
+          <div class="instruction-row">
+            <div class="instruction-row__label">İlkin razılıq qərarının<br />alınmasına dair</div>
+            <button type="button" class="pill-btn pill-btn--video" data-action="video" data-topic="İlkin razılıq qərarının alınmasına dair">
+              <span>Video təlimat</span>
+              <span class="pill-btn__play" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="11" height="11" fill="#ffffff">
+                  <path d="M5.2 3.6a.6.6 0 0 1 .9-.52l6.4 3.9a.6.6 0 0 1 0 1.04l-6.4 3.9a.6.6 0 0 1-.9-.52V3.6Z"/>
+                </svg>
+              </span>
+            </button>
+            <button type="button" class="pill-btn pill-btn--pdf" data-action="pdf" data-topic="İlkin razılıq qərarının alınmasına dair">
+              <span class="pill-btn__pdf-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 22" width="16" height="18" fill="none">
+                  <path d="M3 2.5A1.5 1.5 0 0 1 4.5 1h7.38a1.5 1.5 0 0 1 1.06.44l3.62 3.62a1.5 1.5 0 0 1 .44 1.06V19.5A1.5 1.5 0 0 1 15.5 21h-11A1.5 1.5 0 0 1 3 19.5v-17Z" stroke="#d9534f" stroke-width="1.3"/>
+                  <path d="M12 1v4a1 1 0 0 0 1 1h4" stroke="#d9534f" stroke-width="1.2"/>
+                  <path d="M9.8 8.3c-.4 2.1-1.3 4.4-2.5 5.6-.6.6-1.4.4-1.3-.3.1-.8 1.5-1.5 3.6-2 1.8-.4 3.7-.3 4.3.3.5.5.1 1.2-.7 1.2-.9 0-2-.9-2.8-2.3-.7-1.2-.9-2.2-.6-2.5Z" stroke="#d9534f" stroke-width="1.15" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>İstifadə təlimatı</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Personal Info Card -->
+      <aside class="right-column">
+        <div class="profile-card">
+          <div class="segmented-tabs" role="tablist" aria-label="Məlumat bölmələri">
+            <button
+              type="button"
+              class="segmented-tabs__btn is-active"
+              role="tab"
+              aria-selected="true"
+              data-tab="personal"
+            >
+              Şəxsi məlumatlar
+            </button>
+            <button
+              type="button"
+              class="segmented-tabs__btn"
+              role="tab"
+              aria-selected="false"
+              data-tab="contact"
+            >
+              Əlaqə vasitələri
+            </button>
+          </div>
+
+          <!-- Personal Data Panel -->
+          <div class="info-list" id="panel-personal" role="tabpanel">
+            <div class="info-row">
+              <span class="info-row__key">Ş/V seriya, nömrəsi, FİN</span>
+              <span class="info-row__val">- AA0000000, 0FLNKS0</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Soyadı, adı, atasının adı</span>
+              <span class="info-row__val">FİLANKƏSOV FİLANKƏS FİLANKƏS OĞLU</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Doğulduğu tarix və yer</span>
+              <span class="info-row__val">01/01/1990, FİLANKƏS Ş.; FİLANKƏS R.; FİLANKƏS K.</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Ünvan</span>
+              <span class="info-row__val">
+                FİLANKƏS ŞƏHƏRİ, FİLANKƏS RAYONU, FİLANKƏS QƏSƏBƏSİ, FİLANKƏS KÜÇ., FİLANKƏS YOLU, 1-Cİ KÜÇƏ, 0, EV 00, MƏNZİL 0
+              </span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Ş/V etibarlıq müddəti</span>
+              <span class="info-row__val">01.01.2025 - 01.01.2035</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Ailə vəziyyəti</span>
+              <span class="info-row__val">Evli</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Kateqoriya</span>
+              <span class="info-row__val">
+                Ən azı 3 il dövlət qulluğunda qulluq edən, o cümlədən dövlət qulluğunun xüsusi növündə xidmət keçən şəxs
+              </span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Kabinetin nömrəsi</span>
+              <span class="info-row__val">2021010100000000FLNKS</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Verilmə tarixi</span>
+              <span class="info-row__val">01.01.2021</span>
+            </div>
+          </div>
+
+          <!-- Contact Data Panel -->
+          <div class="info-list is-hidden" id="panel-contact" role="tabpanel">
+            <div class="info-row">
+              <span class="info-row__key">Mobil nömrə</span>
+              <span class="info-row__val">+994 50 000 00 00</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Əlavə telefon</span>
+              <span class="info-row__val">+994 12 000 00 00</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Elektron poçt</span>
+              <span class="info-row__val">filankes.filankesov@example.az</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">SMS bildiriş</span>
+              <span class="info-row__val">Aktiv</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">E-poçt bildirişi</span>
+              <span class="info-row__val">Aktiv</span>
+            </div>
+          </div>
+
+          <div class="profile-card__footer">
+            <button type="button" class="refresh-btn" id="refreshBtn">
+              <span>Yenilə</span>
+              <svg class="refresh-btn__icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                <polyline points="21 3 21 9 15 9"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Demo Satış Wizard View -->
+    <section class="demo-wizard is-hidden" id="demoView" aria-label="Demo satış">
+      <!-- Stepbar -->
+      <nav class="stepbar" aria-label="Addımlar">
+        <div class="stepbar__item is-active" data-step="1">
+          <span class="stepbar__circle">1</span>
+          <span class="stepbar__label">Seçimlər</span>
+        </div>
+        <div class="stepbar__line" data-line="1"></div>
+        <div class="stepbar__item" data-step="2">
+          <span class="stepbar__circle">2</span>
+          <span class="stepbar__label">Bina seçimi</span>
+        </div>
+        <div class="stepbar__line" data-line="2"></div>
+        <div class="stepbar__item" data-step="3">
+          <span class="stepbar__circle">3</span>
+          <span class="stepbar__label">Nəticə</span>
+        </div>
+      </nav>
+
+      <!-- Step 1: Layihə seçimi -->
+      <div class="demo-panel" id="demoStep1">
+        <div class="demo-card">
+          <div class="demo-error is-hidden" id="step1Error" role="alert"></div>
+          <h2 class="demo-card__title">Layihə seçimi</h2>
+          <div class="demo-select-wrap">
+            <select id="projectSelect" class="demo-select" aria-label="Layihəni seçin">
+              <option value="" selected>Layihəni seçin...</option>
+              <option value="Hövsan Yaşayış Kompleksi">Hövsan Yaşayış Kompleksi</option>
+              <option value="Binəqədi Yaşayış Kompleksi">Binəqədi Yaşayış Kompleksi</option>
+              <option value="Şirvan Yaşayış Kompleksi">Şirvan Yaşayış Kompleksi</option>
+              <option value="Yevlax Yaşayış Kompleksi">Yevlax Yaşayış Kompleksi</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1B: Ödəniş üsulu seçimi -->
+      <div class="demo-panel is-hidden" id="demoStep1Payment">
+        <div class="demo-breadcrumb">
+          <span>Mənzil sifarişi</span>
+          <span class="demo-breadcrumb__sep" aria-hidden="true">&rsaquo;</span>
+          <span id="paymentBreadcrumbProject">—</span>
+        </div>
+        <div class="demo-card">
+          <div class="demo-error is-hidden" id="paymentError" role="alert"></div>
+          <h2 class="demo-card__title">Ödəniş üsulu seçimi</h2>
+          <div class="payment-options" role="radiogroup" aria-label="Ödəniş üsulu">
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="Öz vəsaiti hesabına" />
+              <span class="payment-option__radio" aria-hidden="true"></span>
+              <span class="payment-option__text">Öz vəsaiti hesabına</span>
+            </label>
+
+            <label class="payment-option payment-option--disabled" aria-disabled="true">
+              <input type="radio" name="paymentMethod" value="İpoteka krediti hesabına" disabled />
+              <span class="payment-option__radio" aria-hidden="true"></span>
+              <span class="payment-option__text">İpoteka krediti hesabına</span>
+              <span class="payment-option__info" title="Hazırda aktiv deyil" aria-hidden="true">i</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1C: Mənzil seçimi üsulu -->
+      <div class="demo-panel is-hidden" id="demoStep1Method">
+        <div class="demo-breadcrumb">
+          <span>Mənzil sifarişi</span>
+          <span class="demo-breadcrumb__sep" aria-hidden="true">&rsaquo;</span>
+          <span id="methodBreadcrumbProject">—</span>
+          <span class="demo-breadcrumb__sep" aria-hidden="true">&rsaquo;</span>
+          <span id="methodBreadcrumbPayment">—</span>
+        </div>
+        <div class="demo-card">
+          <div class="demo-error is-hidden" id="methodError" role="alert"></div>
+          <h2 class="demo-card__title">Mənzil seçimi üsulu</h2>
+
+          <div class="method-cards" role="radiogroup" aria-label="Mənzil seçimi üsulu">
+            <label class="method-card method-card--active">
+              <input type="radio" name="selectionMethod" value="Ünvan üzrə" />
+              <span class="method-card__radio" aria-hidden="true"></span>
+              <div class="method-card__footer">
+                <span class="method-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/>
+                    <circle cx="12" cy="11" r="2.2"/>
+                  </svg>
+                </span>
+                <span class="method-card__label">Ünvan üzrə</span>
+              </div>
+            </label>
+
+            <div class="method-card method-card--locked" aria-disabled="true">
+              <div class="method-lock-box">
+                <span class="method-lock-box__text">Seçim modulunun aktivləşməsinə qalan vaxt:</span>
+                <div class="method-lock-badge">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="5" y="11" width="14" height="10" rx="2"/>
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                  </svg>
+                  <span class="method-lock-timer" data-lock-timer>00:30</span>
+                </div>
+              </div>
+              <div class="method-card__footer">
+                <span class="method-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+                    <line x1="9" y1="3" x2="9" y2="18"/>
+                    <line x1="15" y1="6" x2="15" y2="21"/>
+                  </svg>
+                </span>
+                <span class="method-card__label">Xəritə üzərində</span>
+              </div>
+            </div>
+
+            <div class="method-card method-card--locked" aria-disabled="true">
+              <div class="method-lock-box">
+                <span class="method-lock-box__text">Seçim modulunun aktivləşməsinə qalan vaxt:</span>
+                <div class="method-lock-badge">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="5" y="11" width="14" height="10" rx="2"/>
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                  </svg>
+                  <span class="method-lock-timer" data-lock-timer>00:30</span>
+                </div>
+              </div>
+              <div class="method-card__footer">
+                <span class="method-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <line x1="4" y1="7" x2="20" y2="7"/>
+                    <circle cx="9" cy="7" r="2" fill="#fff"/>
+                    <line x1="4" y1="12" x2="20" y2="12"/>
+                    <circle cx="15" cy="12" r="2" fill="#fff"/>
+                    <line x1="4" y1="17" x2="20" y2="17"/>
+                    <circle cx="11" cy="17" r="2" fill="#fff"/>
+                  </svg>
+                </span>
+                <span class="method-card__label">Parametrlər üzrə</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Bina seçimi (Ünvan üzrə mənzil seçimi) -->
+      <div class="demo-panel is-hidden" id="demoStep2">
+        <div class="address-layout">
+          <!-- Left Filter Sidebar -->
+          <aside class="address-sidebar">
+            <div class="address-sidebar__project" id="addressProjectTitle">—</div>
+            <div class="address-sidebar__body">
+              <div class="demo-error is-hidden" id="buildingError" role="alert"></div>
+              <h2 class="address-sidebar__title">Ünvan üzrə mənzil seçimi</h2>
+
+              <div class="address-field">
+                <label class="address-field__label" for="buildingSelect">Bina nömrəsi</label>
+                <select id="buildingSelect" class="address-select">
+                  <option value="" selected disabled hidden>Seçin</option>
+                </select>
+              </div>
+
+              <div class="address-field">
+                <label class="address-field__label" for="entranceSelect">Giriş nömrəsi</label>
+                <select id="entranceSelect" class="address-select" disabled>
+                  <option value="" selected disabled hidden>Seçin</option>
+                </select>
+              </div>
+
+              <div class="address-field">
+                <label class="address-field__label" for="floorSelect">Mərtəbə nömrəsi</label>
+                <select id="floorSelect" class="address-select" disabled>
+                  <option value="" selected disabled hidden>Seçin</option>
+                </select>
+              </div>
+
+              <div class="address-field">
+                <label class="address-field__label" for="apartmentSelect">Mənzil nömrəsi</label>
+                <select id="apartmentSelect" class="address-select" disabled>
+                  <option value="" selected disabled hidden>Seçin</option>
+                </select>
+              </div>
+
+              <div class="address-sidebar__actions">
+                <button type="button" class="address-btn address-btn--reset" id="addressResetBtn">Sıfırla</button>
+                <button type="button" class="address-btn address-btn--search" id="addressSearchBtn" disabled>Axtar</button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Results Panel -->
+          <div class="address-results">
+            <div class="address-empty" id="addressEmptyState">
+              <div class="address-empty__box">
+                <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#229a73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" fill="#e6f6ef" />
+                  <line x1="20" y1="20" x2="16.2" y2="16.2" stroke="#1f2937" />
+                </svg>
+                <p class="address-empty__text">Ünvan üzrə axtarış edin</p>
+              </div>
+            </div>
+
+            <div class="address-table-wrap is-hidden" id="addressTableWrap">
+              <table class="address-table">
+                <thead>
+                  <tr>
+                    <th>Bina</th>
+                    <th>Giriş</th>
+                    <th>Mərtəbə</th>
+                    <th>Mənzil</th>
+                    <th>Otaq sayı</th>
+                    <th>Sahə</th>
+                    <th>Qiymət</th>
+                  </tr>
+                </thead>
+                <tbody id="addressTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Nəticə (Mənzil planı və məlumatları) -->
+      <div class="demo-panel is-hidden" id="demoStep3">
+        <div class="apt-detail">
+          <!-- Left Sidebar -->
+          <aside class="apt-sidebar">
+            <h2 class="apt-sidebar__project" id="detailProjectTitle">—</h2>
+
+            <div class="apt-meta-grid">
+              <div class="apt-meta-item">
+                <span class="apt-meta-item__label">Bina</span>
+                <strong class="apt-meta-item__val" id="detailBuildingVal">—</strong>
+              </div>
+              <div class="apt-meta-item">
+                <span class="apt-meta-item__label">Giriş</span>
+                <strong class="apt-meta-item__val" id="detailEntranceVal">—</strong>
+              </div>
+              <div class="apt-meta-item">
+                <span class="apt-meta-item__label">Mərtəbə</span>
+                <strong class="apt-meta-item__val" id="detailFloorVal">—</strong>
+              </div>
+              <div class="apt-meta-item">
+                <span class="apt-meta-item__label">Mənzil</span>
+                <strong class="apt-meta-item__val" id="detailApartmentVal">—</strong>
+              </div>
+            </div>
+
+            <div class="apt-specs-card">
+              <div class="apt-spec-row">
+                <span class="apt-spec-row__key">Otaq sayı</span>
+                <strong class="apt-spec-row__val" id="detailRoomsVal">—</strong>
+              </div>
+              <div class="apt-spec-row">
+                <span class="apt-spec-row__key">Xarici perimetr üzrə sahə</span>
+                <strong class="apt-spec-row__val" id="detailOuterAreaVal">—</strong>
+              </div>
+              <div class="apt-spec-row">
+                <span class="apt-spec-row__key">
+                  Daxili perimetr üzrə sahə
+                  <small>(Dövlət qeydiyyat sənədi üzrə)</small>
+                </span>
+                <strong class="apt-spec-row__val" id="detailInnerAreaVal">—</strong>
+              </div>
+            </div>
+
+            <div class="apt-price-card">
+              <span class="apt-price-card__label">Mənzilin satış qiyməti</span>
+              <strong class="apt-price-card__val" id="detailPriceVal">—</strong>
+            </div>
+
+            <button type="button" class="apt-plan-btn" id="detailPlanBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M3 10h8v11M11 10h10M16 10v5"/>
+              </svg>
+              <span>Mənzil planı</span>
+            </button>
+
+            <button type="button" class="apt-back-btn" id="detailBackBtn">Geri</button>
+          </aside>
+
+          <!-- Right Floor Plan & Info Canvas -->
+          <div class="apt-canvas">
+            <div class="apt-canvas__backdrop" aria-hidden="true"></div>
+
+            <div class="apt-floorplan">
+              <svg viewBox="0 0 460 390" class="apt-floorplan__svg" role="img" aria-label="Mənzil planı">
+                <!-- Outer Walls -->
+                <path d="M40 20 H210 V65 H390 V340 H60 V140 H40 Z" fill="rgba(15, 23, 42, 0.35)" stroke="#ffffff" stroke-width="7"/>
+                <!-- Balcony Top-Left (9) -->
+                <rect x="26" y="45" width="38" height="90" fill="rgba(15, 23, 42, 0.25)" stroke="#ffffff" stroke-width="4"/>
+                <!-- Balcony Bottom-Right (8) -->
+                <rect x="250" y="305" width="125" height="45" fill="rgba(15, 23, 42, 0.25)" stroke="#ffffff" stroke-width="4"/>
+                <!-- Interior Partitions -->
+                <line x1="60" y1="150" x2="210" y2="150" stroke="#ffffff" stroke-width="4"/>
+                <line x1="210" y1="65" x2="210" y2="150" stroke="#ffffff" stroke-width="4"/>
+                <line x1="210" y1="125" x2="310" y2="125" stroke="#ffffff" stroke-width="4"/>
+                <line x1="265" y1="65" x2="265" y2="125" stroke="#ffffff" stroke-width="4"/>
+                <line x1="310" y1="65" x2="310" y2="125" stroke="#ffffff" stroke-width="4"/>
+                <line x1="165" y1="150" x2="165" y2="340" stroke="#ffffff" stroke-width="4"/>
+                <line x1="265" y1="175" x2="265" y2="305" stroke="#ffffff" stroke-width="4"/>
+                <line x1="165" y1="175" x2="390" y2="175" stroke="#ffffff" stroke-width="4"/>
+                <!-- Furniture Silhouettes -->
+                <!-- Dining table in Living Room (2) -->
+                <rect x="85" y="195" width="36" height="58" rx="3" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.6"/>
+                <!-- Sofa in Living Room (2) -->
+                <rect x="75" y="295" width="68" height="24" rx="3" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.6"/>
+                <!-- Beds in Bedroom (4) -->
+                <rect x="78" y="34" width="34" height="54" rx="2" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
+                <rect x="132" y="34" width="34" height="54" rx="2" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
+                <!-- Bed in Bedroom (5) -->
+                <rect x="180" y="210" width="54" height="62" rx="2" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
+                <!-- Kitchen counter (3) -->
+                <rect x="352" y="185" width="30" height="110" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
+                <circle cx="367" cy="240" r="5" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.4"/>
+                <circle cx="367" cy="256" r="5" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.4"/>
+                <!-- Entrance Arrow -->
+                <polygon points="402,102 418,92 418,112" fill="#ffffff"/>
+                <text x="424" y="106" fill="#ffffff" font-size="11" font-weight="600">GİRİŞ</text>
+
+                <!-- Room Number Markers -->
+                <g class="fp-marker">
+                  <circle cx="290" cy="152" r="11" fill="rgba(15,23,42,0.7)" stroke="#ffffff" stroke-width="1.3"/>
+                  <text x="290" y="156" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600">1</text>
+                  <text x="315" y="156" fill="rgba(255,255,255,0.85)" font-size="9">DƏHLİZ</text>
+                </g>
+                <g class="fp-marker">
+                  <circle cx="110" cy="270" r="11" fill="rgba(15,23,42,0.7)" stroke="#ffffff" stroke-width="1.3"/>
+                  <text x="110" y="274" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600">2</text>
+                  <text x="110" y="290" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="8.5">QONAQ OTAĞI</text>
+                </g>
+                <g class="fp-marker">
+                  <circle cx="322" cy="236" r="11" fill="rgba(15,23,42,0.7)" stroke="#ffffff" stroke-width="1.3"/>
+                  <text x="322" y="240" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600">3</text>
+                  <text x="322" y="255" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="8.5">MƏTBƏX</text>
+                </g>
+                <g class="fp-marker">
+                  <circle cx="122" cy="112" r="11" fill="rgba(15,23,42,0.7)" stroke="#ffffff" stroke-width="1.3"/>
+                  <text x="122" y="116" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600">4</text>
+                  <text x="122" y="132" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="8.5">YATAQ OTAĞI</text>
+                </g>
+                <g class="fp-marker">
+                  <circle cx="215" cy="252" r="11" fill="rgba(15,23,42,0.7)" stroke="#ffffff" stroke-width="1.3"/>
+                  <text x="215" y="256" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600">5</text>
+                  <text x="215" y="272" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="8.5">YATAQ OTAĞI</text>
+                </g>
+                <g class="fp-marker">
+                  <circle cx="288" cy="95" r="10" fill="rgba(15,23,42,0.7)" stroke="#ffffff" stroke-width="1.3"/>
+                  <text x="288" y="99" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="600">6</text>
+                </g>
+                <g class="fp-marker">
+                  <circle cx="238" cy="95" r="10" fill="rgba(15,23,42,0.7)" stroke="#ffffff" stroke-width="1.3"/>
+                  <text x="238" y="99" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="600">7</text>
+                </g>
+                <g class="fp-marker">
+                  <circle cx="315" cy="328" r="10" fill="rgba(15,23,42,0.7)" stroke="#ffffff" stroke-width="1.3"/>
+                  <text x="315" y="332" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="600">8</text>
+                </g>
+                <g class="fp-marker">
+                  <circle cx="45" cy="90" r="10" fill="rgba(15,23,42,0.7)" stroke="#ffffff" stroke-width="1.3"/>
+                  <text x="45" y="94" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="600">9</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Right Glass Info Card -->
+            <div class="apt-info-glass">
+              <h3 class="apt-info-glass__title">Mənzil haqqında məlumat</h3>
+              <ul class="apt-info-glass__list" id="detailRoomsList"></ul>
+            </div>
+
+            <!-- Compass Rose -->
+            <div class="apt-compass" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="54" height="54">
+                <circle cx="32" cy="32" r="22" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+                <polygon points="32,8 36,28 32,24 28,28" fill="#ffffff"/>
+                <polygon points="32,56 36,36 32,40 28,36" fill="rgba(255,255,255,0.6)"/>
+                <polygon points="8,32 28,28 24,32 28,36" fill="#ef4444"/>
+                <polygon points="56,32 36,28 40,32 36,36" fill="rgba(255,255,255,0.75)"/>
+                <text x="32" y="6" text-anchor="middle" fill="#ffffff" font-size="7" font-weight="700">N</text>
+                <text x="32" y="63" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="7" font-weight="600">S</text>
+                <text x="3" y="34" text-anchor="middle" fill="#ef4444" font-size="7" font-weight="700">W</text>
+                <text x="61" y="34" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="7" font-weight="600">E</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="demo-actions">
+        <button type="button" class="demo-btn demo-btn--prev" id="demoPrevBtn">
+          <span aria-hidden="true">&lsaquo;</span>
+          <span>Əvvəlki</span>
+        </button>
+        <button type="button" class="demo-btn demo-btn--next" id="demoNextBtn" disabled>
+          <span>Sonrakı</span>
+          <span aria-hidden="true">&rsaquo;</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Timer Footer (Demo Satış) -->
+  <footer class="demo-timer-footer is-hidden" id="demoTimerFooter" aria-live="polite">
+    <div class="demo-timer-footer__inner">
+      <div class="demo-timer-footer__status">
+        <span class="demo-timer-dot" id="demoTimerDot" aria-hidden="true"></span>
+        <span class="demo-timer-footer__label" id="demoTimerLabel">Keçən vaxt:</span>
+      </div>
+      <strong class="demo-timer-footer__value" id="demoTimerValue">00:00.0</strong>
+    </div>
+  </footer>
+
+  <!-- Simple Preview Modal -->
+  <div class="modal-backdrop is-hidden" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-box__header">
+        <h3 class="modal-box__title" id="modalTitle">Məlumat</h3>
+        <button type="button" class="modal-box__close" id="modalCloseBtn" aria-label="Bağla">&times;</button>
+      </div>
+      <p class="modal-box__body" id="modalBody"></p>
+      <div class="modal-box__actions">
+        <button type="button" class="refresh-btn" id="modalOkBtn">Bağla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reusable Keypad Verification Modal -->
+  <div class="modal-backdrop is-hidden" id="keypadModal" role="dialog" aria-modal="true" aria-labelledby="keypadModalTitle">
+    <div class="keypad-modal">
+      <div class="keypad-modal__top">
+        <div class="keypad-modal__header">
+          <h3 class="keypad-modal__title" id="keypadModalTitle">Bugünkü tarixi aşağıdakı düymələr vasitəsilə daxil edin</h3>
+          <button type="button" class="keypad-modal__close" id="keypadCloseBtn" aria-label="Bağla">&times;</button>
+        </div>
+        <div class="keypad-fields" id="keypadFields"></div>
+      </div>
+
+      <div class="keypad-modal__body">
+        <div class="keypad-columns">
+          <div class="keypad-col">
+            <div class="keypad-col__label">
+              <span aria-hidden="true">&#9638;</span>
+              <span>Rəqəmlər</span>
+            </div>
+            <div class="keypad-grid keypad-grid--digits" id="keypadDigits"></div>
+          </div>
+
+          <div class="keypad-col">
+            <div class="keypad-col__label">
+              <span aria-hidden="true">&#9638;</span>
+              <span>Hərflər</span>
+            </div>
+            <div class="keypad-grid keypad-grid--letters" id="keypadLetters"></div>
+          </div>
+        </div>
+
+        <div class="keypad-controls">
+          <button type="button" class="keypad-ctrl-btn" id="keypadBackspaceBtn" aria-label="Geri sil">&larr;</button>
+          <button type="button" class="keypad-ctrl-btn" id="keypadClearBtn" aria-label="Hamısını təmizlə">&times;</button>
+        </div>
+
+        <button type="button" class="keypad-submit-btn" id="keypadSubmitBtn">Təsdiqlə</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

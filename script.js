@@ -1,0 +1,1198 @@
+const tabButtons = document.querySelectorAll(".segmented-tabs__btn");
+const personalPanel = document.getElementById("panel-personal");
+const contactPanel = document.getElementById("panel-contact");
+const refreshBtn = document.getElementById("refreshBtn");
+
+const previewModal = document.getElementById("previewModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalBody = document.getElementById("modalBody");
+const modalCloseBtn = document.getElementById("modalCloseBtn");
+const modalOkBtn = document.getElementById("modalOkBtn");
+
+function openModal(title, message) {
+  modalTitle.textContent = title;
+  modalBody.textContent = message;
+  previewModal.classList.remove("is-hidden");
+}
+
+function closeModal() {
+  previewModal.classList.add("is-hidden");
+}
+
+tabButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.tab;
+    tabButtons.forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+
+    if (target === "personal") {
+      personalPanel.classList.remove("is-hidden");
+      contactPanel.classList.add("is-hidden");
+    } else {
+      contactPanel.classList.remove("is-hidden");
+      personalPanel.classList.add("is-hidden");
+    }
+  });
+});
+
+const dashboardView = document.getElementById("dashboardView");
+const demoView = document.getElementById("demoView");
+const projectSelect = document.getElementById("projectSelect");
+const demoPrevBtn = document.getElementById("demoPrevBtn");
+const demoNextBtn = document.getElementById("demoNextBtn");
+const detailProjectTitle = document.getElementById("detailProjectTitle");
+const detailBuildingVal = document.getElementById("detailBuildingVal");
+const detailEntranceVal = document.getElementById("detailEntranceVal");
+const detailFloorVal = document.getElementById("detailFloorVal");
+const detailApartmentVal = document.getElementById("detailApartmentVal");
+const detailRoomsVal = document.getElementById("detailRoomsVal");
+const detailOuterAreaVal = document.getElementById("detailOuterAreaVal");
+const detailInnerAreaVal = document.getElementById("detailInnerAreaVal");
+const detailPriceVal = document.getElementById("detailPriceVal");
+const detailRoomsList = document.getElementById("detailRoomsList");
+const detailBackBtn = document.getElementById("detailBackBtn");
+const detailPlanBtn = document.getElementById("detailPlanBtn");
+const demoActionsEl = document.querySelector(".demo-actions");
+const demoTimerFooter = document.getElementById("demoTimerFooter");
+const demoTimerLabel = document.getElementById("demoTimerLabel");
+const demoTimerValue = document.getElementById("demoTimerValue");
+
+let demoStopwatchInterval = null;
+let demoStopwatchStartMs = 0;
+
+function formatStopwatch(ms) {
+  const totalTenths = Math.floor(ms / 100);
+  const tenths = totalTenths % 10;
+  const totalSeconds = Math.floor(totalTenths / 10);
+  const seconds = totalSeconds % 60;
+  const minutes = Math.floor(totalSeconds / 60);
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}.${tenths} san`;
+}
+
+function startDemoStopwatch() {
+  if (demoStopwatchInterval) {
+    clearInterval(demoStopwatchInterval);
+  }
+  demoStopwatchStartMs = performance.now();
+  if (demoTimerFooter) {
+    demoTimerFooter.classList.remove("is-hidden", "is-finished");
+  }
+  if (demoTimerLabel) {
+    demoTimerLabel.textContent = "Keçən vaxt:";
+  }
+  if (demoTimerValue) {
+    demoTimerValue.textContent = "00:00.0 san";
+  }
+
+  demoStopwatchInterval = setInterval(() => {
+    const elapsed = performance.now() - demoStopwatchStartMs;
+    if (demoTimerValue) {
+      demoTimerValue.textContent = formatStopwatch(elapsed);
+    }
+  }, 100);
+}
+
+function stopDemoStopwatch() {
+  if (!demoStopwatchInterval) return;
+  clearInterval(demoStopwatchInterval);
+  demoStopwatchInterval = null;
+  const elapsed = performance.now() - demoStopwatchStartMs;
+  if (demoTimerValue) {
+    demoTimerValue.textContent = formatStopwatch(elapsed);
+  }
+  if (demoTimerLabel) {
+    demoTimerLabel.textContent = "Nəticə (tamamlanma vaxtı):";
+  }
+  if (demoTimerFooter) {
+    demoTimerFooter.classList.add("is-finished");
+  }
+}
+
+function hideDemoStopwatch() {
+  if (demoStopwatchInterval) {
+    clearInterval(demoStopwatchInterval);
+    demoStopwatchInterval = null;
+  }
+  if (demoTimerFooter) {
+    demoTimerFooter.classList.add("is-hidden");
+    demoTimerFooter.classList.remove("is-finished");
+  }
+}
+const addressProjectTitle = document.getElementById("addressProjectTitle");
+const buildingError = document.getElementById("buildingError");
+const buildingSelect = document.getElementById("buildingSelect");
+const entranceSelect = document.getElementById("entranceSelect");
+const floorSelect = document.getElementById("floorSelect");
+const apartmentSelect = document.getElementById("apartmentSelect");
+const addressResetBtn = document.getElementById("addressResetBtn");
+const addressSearchBtn = document.getElementById("addressSearchBtn");
+const addressEmptyState = document.getElementById("addressEmptyState");
+const addressTableWrap = document.getElementById("addressTableWrap");
+const addressTableBody = document.getElementById("addressTableBody");
+const paymentBreadcrumbProject = document.getElementById("paymentBreadcrumbProject");
+const methodBreadcrumbProject = document.getElementById("methodBreadcrumbProject");
+const methodBreadcrumbPayment = document.getElementById("methodBreadcrumbPayment");
+const methodError = document.getElementById("methodError");
+const paymentRadios = document.querySelectorAll('input[name="paymentMethod"]');
+const methodRadios = document.querySelectorAll('input[name="selectionMethod"]');
+const methodActiveCard = document.querySelector(".method-card--active");
+const lockTimerEls = document.querySelectorAll("[data-lock-timer]");
+const demoScreens = {
+  project: document.getElementById("demoStep1"),
+  payment: document.getElementById("demoStep1Payment"),
+  method: document.getElementById("demoStep1Method"),
+  building: document.getElementById("demoStep2"),
+  result: document.getElementById("demoStep3"),
+};
+const stepItems = document.querySelectorAll(".stepbar__item");
+const stepLines = document.querySelectorAll(".stepbar__line");
+
+const step1Error = document.getElementById("step1Error");
+const paymentError = document.getElementById("paymentError");
+const keypadModal = document.getElementById("keypadModal");
+const keypadModalTitle = document.getElementById("keypadModalTitle");
+const keypadCloseBtn = document.getElementById("keypadCloseBtn");
+const keypadFieldsEl = document.getElementById("keypadFields");
+const keypadDigitsEl = document.getElementById("keypadDigits");
+const keypadLettersEl = document.getElementById("keypadLetters");
+const keypadBackspaceBtn = document.getElementById("keypadBackspaceBtn");
+const keypadClearBtn = document.getElementById("keypadClearBtn");
+const keypadSubmitBtn = document.getElementById("keypadSubmitBtn");
+
+const AZ_MONTHS = [
+  "yanvar",
+  "fevral",
+  "mart",
+  "aprel",
+  "may",
+  "iyun",
+  "iyul",
+  "avqust",
+  "sentyabr",
+  "oktyabr",
+  "noyabr",
+  "dekabr",
+];
+
+function shuffleArray(items) {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+let activeKeypadSession = null;
+
+function closeKeypadCaptcha() {
+  keypadModal.classList.add("is-hidden");
+  activeKeypadSession = null;
+}
+
+function renderKeypadState() {
+  if (!activeKeypadSession) return;
+  const { fields, values, activeIndex, fieldEls, inputEls } = activeKeypadSession;
+  const activeField = fields[activeIndex];
+
+  fieldEls.forEach((el, idx) => {
+    el.classList.toggle("is-active", idx === activeIndex);
+    inputEls[idx].value = values[fields[idx].id];
+  });
+
+  const allowDigits = activeField && activeField.type === "digits";
+  const allowLetters = activeField && activeField.type === "letters";
+
+  keypadDigitsEl.querySelectorAll(".keypad-key").forEach((btn) => {
+    btn.disabled = !allowDigits;
+  });
+
+  keypadLettersEl.querySelectorAll(".keypad-key").forEach((btn) => {
+    btn.disabled = !allowLetters;
+  });
+}
+
+function findNextEditableIndex(fields, fromIndex, direction) {
+  let idx = fromIndex + direction;
+  while (idx >= 0 && idx < fields.length) {
+    if (!fields[idx].locked) return idx;
+    idx += direction;
+  }
+  return -1;
+}
+
+function handleKeypadChar(char, charType) {
+  if (!activeKeypadSession) return;
+  const { fields, values, activeIndex } = activeKeypadSession;
+  const currentField = fields[activeIndex];
+  if (!currentField || currentField.locked || currentField.type !== charType) return;
+
+  const currentVal = values[currentField.id];
+  if (currentVal.length < currentField.maxLength) {
+    values[currentField.id] = currentVal + char;
+  }
+
+  if (values[currentField.id].length >= currentField.maxLength) {
+    const nextIdx = findNextEditableIndex(fields, activeIndex, 1);
+    if (nextIdx !== -1) {
+      activeKeypadSession.activeIndex = nextIdx;
+    }
+  }
+
+  renderKeypadState();
+}
+
+/**
+ * Reusable keypad captcha modal for multi-step verification flows.
+ */
+function openKeypadCaptcha(config) {
+  const values = {};
+  const fieldEls = [];
+  const inputEls = [];
+
+  keypadModalTitle.textContent = config.title;
+  keypadFieldsEl.innerHTML = "";
+  keypadDigitsEl.innerHTML = "";
+  keypadLettersEl.innerHTML = "";
+
+  config.fields.forEach((field) => {
+    values[field.id] = field.initialValue || "";
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "keypad-field";
+
+    const label = document.createElement("label");
+    label.className = "keypad-field__label";
+    label.textContent = field.label;
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "keypad-field__input";
+    input.readOnly = true;
+    input.tabIndex = -1;
+    input.setAttribute("aria-label", field.label);
+
+    wrapper.appendChild(label);
+    wrapper.appendChild(input);
+    keypadFieldsEl.appendChild(wrapper);
+
+    fieldEls.push(wrapper);
+    inputEls.push(input);
+  });
+
+  const firstEditableIndex = Math.max(
+    0,
+    config.fields.findIndex((field) => !field.locked)
+  );
+
+  shuffleArray(["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]).forEach((digit) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "keypad-key";
+    btn.textContent = digit;
+    btn.addEventListener("click", () => handleKeypadChar(digit, "digits"));
+    keypadDigitsEl.appendChild(btn);
+  });
+
+  shuffleArray(config.lettersPool).forEach((letter) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "keypad-key";
+    btn.textContent = letter;
+    btn.addEventListener("click", () => handleKeypadChar(letter, "letters"));
+    keypadLettersEl.appendChild(btn);
+  });
+
+  activeKeypadSession = {
+    fields: config.fields,
+    values,
+    activeIndex: firstEditableIndex,
+    firstEditableIndex,
+    fieldEls,
+    inputEls,
+    validate: config.validate,
+    onSuccess: config.onSuccess,
+    onError: config.onError,
+  };
+
+  renderKeypadState();
+  keypadModal.classList.remove("is-hidden");
+}
+
+keypadBackspaceBtn.addEventListener("click", () => {
+  if (!activeKeypadSession) return;
+  const { fields, values, activeIndex } = activeKeypadSession;
+  const currentField = fields[activeIndex];
+
+  if (!currentField.locked && values[currentField.id].length > 0) {
+    values[currentField.id] = values[currentField.id].slice(0, -1);
+  } else {
+    const prevIdx = findNextEditableIndex(fields, activeIndex, -1);
+    if (prevIdx !== -1) {
+      activeKeypadSession.activeIndex = prevIdx;
+      const prevField = fields[prevIdx];
+      values[prevField.id] = values[prevField.id].slice(0, -1);
+    }
+  }
+
+  renderKeypadState();
+});
+
+keypadClearBtn.addEventListener("click", () => {
+  if (!activeKeypadSession) return;
+  activeKeypadSession.fields.forEach((field) => {
+    if (!field.locked) {
+      activeKeypadSession.values[field.id] = "";
+    }
+  });
+  activeKeypadSession.activeIndex = activeKeypadSession.firstEditableIndex;
+  renderKeypadState();
+});
+
+keypadSubmitBtn.addEventListener("click", () => {
+  if (!activeKeypadSession) return;
+  const { values, validate, onSuccess, onError } = activeKeypadSession;
+  const isValid = validate(values);
+  closeKeypadCaptcha();
+
+  if (isValid) {
+    onSuccess();
+  } else {
+    onError();
+  }
+});
+
+keypadCloseBtn.addEventListener("click", closeKeypadCaptcha);
+
+function buildMonthLettersPool(monthStr) {
+  return [...new Set(monthStr.split(""))];
+}
+
+const CAPTCHA_STORAGE_KEY = "demoCaptchaEnabled";
+const CAPTCHA_MODE_KEY = "demoCaptchaMode";
+const BIRTH_DATE_KEY = "demoBirthDate";
+const captchaToggle = document.getElementById("captchaToggle");
+const captchaModeRow = document.getElementById("captchaModeRow");
+const captchaModeRadios = document.querySelectorAll('input[name="captchaMode"]');
+const birthDateWrap = document.getElementById("birthDateWrap");
+const birthDateSelects = document.getElementById("birthDateSelects");
+const birthDaySelect = document.getElementById("birthDaySelect");
+const birthMonthSelect = document.getElementById("birthMonthSelect");
+const birthYearSelect = document.getElementById("birthYearSelect");
+const captchaSettingsError = document.getElementById("captchaSettingsError");
+
+function isCaptchaEnabled() {
+  return captchaToggle ? captchaToggle.checked : true;
+}
+
+function getCaptchaMode() {
+  const checked = document.querySelector('input[name="captchaMode"]:checked');
+  return checked ? checked.value : "today";
+}
+
+function getSelectedBirthDate() {
+  if (!birthDaySelect || !birthMonthSelect || !birthYearSelect) return "";
+  const d = birthDaySelect.value;
+  const m = birthMonthSelect.value;
+  const y = birthYearSelect.value;
+  if (!d || !m || !y) return "";
+  return `${y}-${m}-${d}`;
+}
+
+function populateBirthDayOptions(maxDays = 31) {
+  if (!birthDaySelect) return;
+  const prev = birthDaySelect.value;
+  birthDaySelect.innerHTML = '<option value="" selected disabled hidden>Gün</option>';
+  for (let d = 1; d <= maxDays; d += 1) {
+    const val = String(d).padStart(2, "0");
+    const opt = document.createElement("option");
+    opt.value = val;
+    opt.textContent = val;
+    birthDaySelect.appendChild(opt);
+  }
+  if (prev && Number(prev) <= maxDays) {
+    birthDaySelect.value = prev;
+  }
+}
+
+function populateBirthDateSelects() {
+  if (!birthDaySelect || !birthMonthSelect || !birthYearSelect) return;
+  populateBirthDayOptions(31);
+
+  AZ_MONTHS.forEach((monthName, idx) => {
+    const val = String(idx + 1).padStart(2, "0");
+    const label = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+    const opt = document.createElement("option");
+    opt.value = val;
+    opt.textContent = `${val} - ${label}`;
+    birthMonthSelect.appendChild(opt);
+  });
+
+  const currentYear = new Date().getFullYear();
+  for (let y = currentYear; y >= 1940; y -= 1) {
+    const opt = document.createElement("option");
+    opt.value = String(y);
+    opt.textContent = String(y);
+    birthYearSelect.appendChild(opt);
+  }
+}
+
+populateBirthDateSelects();
+
+function syncBirthDaysForMonth() {
+  if (!birthMonthSelect || !birthYearSelect) return;
+  const m = Number(birthMonthSelect.value);
+  const y = Number(birthYearSelect.value) || 2024;
+  if (!m) {
+    populateBirthDayOptions(31);
+    return;
+  }
+  const daysInMonth = new Date(y, m, 0).getDate();
+  populateBirthDayOptions(daysInMonth);
+}
+
+function clearCaptchaSettingsError() {
+  if (captchaSettingsError) {
+    captchaSettingsError.classList.add("is-hidden");
+    captchaSettingsError.textContent = "";
+  }
+  if (birthDateSelects) {
+    birthDateSelects.classList.remove("is-invalid");
+  }
+}
+
+function syncCaptchaSettingsUI() {
+  const enabled = isCaptchaEnabled();
+  const mode = getCaptchaMode();
+
+  if (captchaModeRow) {
+    captchaModeRow.classList.toggle("is-disabled", !enabled);
+  }
+  if (birthDateWrap) {
+    birthDateWrap.classList.toggle("is-hidden", mode !== "birth");
+  }
+  if (mode !== "birth" || !enabled) {
+    clearCaptchaSettingsError();
+  }
+}
+
+if (captchaToggle) {
+  const saved = localStorage.getItem(CAPTCHA_STORAGE_KEY);
+  captchaToggle.checked = saved === null ? true : saved === "true";
+
+  const savedMode = localStorage.getItem(CAPTCHA_MODE_KEY) || "today";
+  captchaModeRadios.forEach((radio) => {
+    radio.checked = radio.value === savedMode;
+  });
+
+  const savedBirthDate = localStorage.getItem(BIRTH_DATE_KEY);
+  if (savedBirthDate && /^\d{4}-\d{2}-\d{2}$/.test(savedBirthDate)) {
+    const [sy, sm, sd] = savedBirthDate.split("-");
+    if (birthYearSelect) birthYearSelect.value = sy;
+    if (birthMonthSelect) birthMonthSelect.value = sm;
+    syncBirthDaysForMonth();
+    if (birthDaySelect) birthDaySelect.value = sd;
+  }
+
+  const handleBirthSelectChange = () => {
+    syncBirthDaysForMonth();
+    const fullDate = getSelectedBirthDate();
+    if (fullDate) {
+      localStorage.setItem(BIRTH_DATE_KEY, fullDate);
+    } else {
+      localStorage.removeItem(BIRTH_DATE_KEY);
+    }
+    clearCaptchaSettingsError();
+  };
+
+  [birthDaySelect, birthMonthSelect, birthYearSelect].forEach((sel) => {
+    if (sel) sel.addEventListener("change", handleBirthSelectChange);
+  });
+
+  captchaToggle.addEventListener("change", () => {
+    localStorage.setItem(CAPTCHA_STORAGE_KEY, String(captchaToggle.checked));
+    syncCaptchaSettingsUI();
+  });
+
+  captchaModeRadios.forEach((radio) => {
+    radio.addEventListener("change", () => {
+      localStorage.setItem(CAPTCHA_MODE_KEY, getCaptchaMode());
+      clearCaptchaSettingsError();
+      syncCaptchaSettingsUI();
+    });
+  });
+
+  syncCaptchaSettingsUI();
+}
+
+function getExpectedCaptchaDate() {
+  const birthDate = getSelectedBirthDate();
+  if (getCaptchaMode() === "birth" && birthDate) {
+    const [year, month, day] = birthDate.split("-");
+    return {
+      title: "Doğum tarixinizi aşağıdakı düymələr vasitəsilə daxil edin",
+      expectedDay: day,
+      expectedMonth: AZ_MONTHS[Number(month) - 1],
+      expectedYear: year,
+    };
+  }
+
+  const now = new Date();
+  return {
+    title: "Bugünkü tarixi aşağıdakı düymələr vasitəsilə daxil edin",
+    expectedDay: String(now.getDate()).padStart(2, "0"),
+    expectedMonth: AZ_MONTHS[now.getMonth()],
+    expectedYear: String(now.getFullYear()),
+  };
+}
+
+function openDateCaptcha({ lockDay = false, lockMonth = false, errorEl, onSuccess }) {
+  if (!isCaptchaEnabled()) {
+    errorEl.classList.add("is-hidden");
+    errorEl.textContent = "";
+    onSuccess();
+    return;
+  }
+
+  const { title, expectedDay, expectedMonth, expectedYear } = getExpectedCaptchaDate();
+
+  openKeypadCaptcha({
+    title,
+    fields: [
+      {
+        id: "day",
+        label: "Gün",
+        type: "digits",
+        maxLength: 2,
+        initialValue: lockDay ? expectedDay : "",
+        locked: lockDay,
+      },
+      {
+        id: "month",
+        label: "Ay",
+        type: "letters",
+        maxLength: expectedMonth.length,
+        initialValue: lockMonth ? expectedMonth : "",
+        locked: lockMonth,
+      },
+      { id: "year", label: "İl", type: "digits", maxLength: 4 },
+    ],
+    lettersPool: buildMonthLettersPool(expectedMonth),
+    validate: (values) =>
+      values.day === expectedDay &&
+      values.month === expectedMonth &&
+      values.year === expectedYear,
+    onSuccess: () => {
+      errorEl.classList.add("is-hidden");
+      errorEl.textContent = "";
+      onSuccess();
+    },
+    onError: () => {
+      errorEl.textContent = "Daxil edilən tarix yanlışdır. Zəhmət olmasa yenidən cəhd edin.";
+      errorEl.classList.remove("is-hidden");
+    },
+  });
+}
+
+function openDateCaptchaForStep1() {
+  openDateCaptcha({
+    lockDay: false,
+    errorEl: step1Error,
+    onSuccess: () => goToDemoScreen("payment"),
+  });
+}
+
+function openDateCaptchaForPayment() {
+  openDateCaptcha({
+    lockDay: true,
+    errorEl: paymentError,
+    onSuccess: () => goToDemoScreen("method"),
+  });
+}
+
+function openDateCaptchaForMethod() {
+  openDateCaptcha({
+    lockMonth: true,
+    errorEl: methodError,
+    onSuccess: () => goToDemoScreen("building"),
+  });
+}
+
+const BUILDING_NUMBERS = [
+  1, 2, 5, 8, 9,
+  12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28,
+];
+
+const BUILDING_ENTRANCES = {
+  1: 3,
+  2: 7,
+  5: 2,
+  8: 5,
+  9: 1,
+  12: 4,
+  13: 6,
+  14: 8,
+  15: 9,
+  16: 10,
+  17: 11,
+  18: 12,
+  19: 13,
+  20: 14,
+  21: 15,
+  22: 16,
+  23: 17,
+  24: 18,
+  25: 19,
+  26: 20,
+  27: 21,
+  28: 22,
+};
+
+const APARTMENT_TEMPLATES = {
+  1: {
+    rooms: 3,
+    outerArea: "88.9 m²",
+    area: "75.2 m²",
+    price: "101520 AZN",
+    breakdown: [
+      { name: "1. Dəhliz", area: "10.1 m²" },
+      { name: "2. Qonaq otağı", area: "18.8 m²" },
+      { name: "3. Mətbəx", area: "10.5 m²" },
+      { name: "4. Yataq otağı", area: "14.2 m²" },
+      { name: "5. Yataq otağı", area: "12.3 m²" },
+      { name: "6. Sanitar qovşağı", area: "2 m²" },
+      { name: "7. Sanitar qovşağı", area: "2.7 m²" },
+      { name: "8. Eyvan", area: "3.5 m²" },
+      { name: "9. Eyvan", area: "1.1 m²" },
+    ],
+  },
+  2: {
+    rooms: 2,
+    outerArea: "68.5 m²",
+    area: "58.4 m²",
+    price: "78840 AZN",
+    breakdown: [
+      { name: "1. Dəhliz", area: "8.2 m²" },
+      { name: "2. Qonaq otağı", area: "17.4 m²" },
+      { name: "3. Mətbəx", area: "9.8 m²" },
+      { name: "4. Yataq otağı", area: "15.1 m²" },
+      { name: "5. Sanitar qovşağı", area: "4.2 m²" },
+      { name: "6. Eyvan", area: "3.7 m²" },
+    ],
+  },
+  3: {
+    rooms: 1,
+    outerArea: "52.4 m²",
+    area: "44.8 m²",
+    price: "60480 AZN",
+    breakdown: [
+      { name: "1. Dəhliz", area: "6.5 m²" },
+      { name: "2. Qonaq otağı", area: "19.2 m²" },
+      { name: "3. Mətbəx", area: "11.3 m²" },
+      { name: "4. Sanitar qovşağı", area: "4.4 m²" },
+      { name: "5. Eyvan", area: "3.4 m²" },
+    ],
+  },
+  4: {
+    rooms: 3,
+    outerArea: "96.2 m²",
+    area: "82.6 m²",
+    price: "111510 AZN",
+    breakdown: [
+      { name: "1. Dəhliz", area: "11.0 m²" },
+      { name: "2. Qonaq otağı", area: "20.4 m²" },
+      { name: "3. Mətbəx", area: "11.8 m²" },
+      { name: "4. Yataq otağı", area: "15.6 m²" },
+      { name: "5. Yataq otağı", area: "13.5 m²" },
+      { name: "6. Sanitar qovşağı", area: "2.3 m²" },
+      { name: "7. Sanitar qovşağı", area: "3.1 m²" },
+      { name: "8. Eyvan", area: "3.6 m²" },
+      { name: "9. Eyvan", area: "1.3 m²" },
+    ],
+  },
+};
+
+let selectedApartmentData = null;
+
+function clearAddressSelect(selectEl, disable = true) {
+  selectEl.innerHTML = '<option value="" selected disabled hidden>Seçin</option>';
+  selectEl.disabled = disable;
+}
+
+function populateSelectOptions(selectEl, values) {
+  clearAddressSelect(selectEl, false);
+  values.forEach((val) => {
+    const opt = document.createElement("option");
+    opt.value = String(val);
+    opt.textContent = String(val);
+    selectEl.appendChild(opt);
+  });
+}
+
+function populateAddressSelects() {
+  populateSelectOptions(buildingSelect, BUILDING_NUMBERS);
+  clearAddressSelect(entranceSelect, true);
+  clearAddressSelect(floorSelect, true);
+  clearAddressSelect(apartmentSelect, true);
+}
+
+populateAddressSelects();
+
+function updateAddressSearchBtn() {
+  const ready =
+    buildingSelect.value &&
+    entranceSelect.value &&
+    floorSelect.value &&
+    apartmentSelect.value;
+  addressSearchBtn.disabled = !ready;
+}
+
+function resetAddressSearch() {
+  buildingSelect.value = "";
+  clearAddressSelect(entranceSelect, true);
+  clearAddressSelect(floorSelect, true);
+  clearAddressSelect(apartmentSelect, true);
+  addressSearchBtn.disabled = true;
+  buildingError.classList.add("is-hidden");
+  buildingError.textContent = "";
+  addressTableBody.innerHTML = "";
+  addressTableWrap.classList.add("is-hidden");
+  addressEmptyState.classList.remove("is-hidden");
+  selectedApartmentData = null;
+  if (currentDemoScreen === "building") {
+    demoNextBtn.disabled = true;
+  }
+}
+
+function openApartmentDetail() {
+  if (!selectedApartmentData) return;
+  stopDemoStopwatch();
+  const { project, building, entrance, floor, apartment, spec } = selectedApartmentData;
+
+  detailProjectTitle.textContent = project;
+  detailBuildingVal.textContent = building;
+  detailEntranceVal.textContent = entrance;
+  detailFloorVal.textContent = floor;
+  detailApartmentVal.textContent = apartment;
+  detailRoomsVal.textContent = String(spec.rooms);
+  detailOuterAreaVal.textContent = spec.outerArea;
+  detailInnerAreaVal.textContent = spec.area;
+  detailPriceVal.textContent = spec.price;
+
+  detailRoomsList.innerHTML = "";
+  spec.breakdown.forEach((item) => {
+    const li = document.createElement("li");
+    li.className = "apt-info-glass__item";
+    const span = document.createElement("span");
+    span.textContent = item.name;
+    const strong = document.createElement("strong");
+    strong.textContent = item.area;
+    li.appendChild(span);
+    li.appendChild(strong);
+    detailRoomsList.appendChild(li);
+  });
+
+  goToDemoScreen("result");
+}
+
+function showApartmentResult() {
+  const b = buildingSelect.value;
+  const e = entranceSelect.value;
+  const f = floorSelect.value;
+  const a = apartmentSelect.value;
+  const spec = APARTMENT_TEMPLATES[Number(a)] || APARTMENT_TEMPLATES[1];
+
+  selectedApartmentData = {
+    project: projectSelect.value,
+    building: b,
+    entrance: e,
+    floor: f,
+    apartment: a,
+    spec,
+  };
+
+  addressTableBody.innerHTML = "";
+  const tr = document.createElement("tr");
+  tr.className = "is-selected";
+  tr.title = "Mənzilə baxmaq üçün klikləyin";
+
+  const cells = [b, e, f, a, String(spec.rooms), spec.area, spec.price];
+  cells.forEach((val) => {
+    const td = document.createElement("td");
+    td.textContent = val;
+    tr.appendChild(td);
+  });
+
+  tr.addEventListener("click", openApartmentDetail);
+
+  addressTableBody.appendChild(tr);
+  addressEmptyState.classList.add("is-hidden");
+  addressTableWrap.classList.remove("is-hidden");
+
+  demoNextBtn.disabled = false;
+}
+
+buildingSelect.addEventListener("change", () => {
+  buildingError.classList.add("is-hidden");
+  buildingError.textContent = "";
+
+  if (buildingSelect.value) {
+    const entranceNum = BUILDING_ENTRANCES[Number(buildingSelect.value)];
+    populateSelectOptions(entranceSelect, [entranceNum]);
+  } else {
+    clearAddressSelect(entranceSelect, true);
+  }
+
+  clearAddressSelect(floorSelect, true);
+  clearAddressSelect(apartmentSelect, true);
+  updateAddressSearchBtn();
+});
+
+entranceSelect.addEventListener("change", () => {
+  buildingError.classList.add("is-hidden");
+  buildingError.textContent = "";
+
+  if (entranceSelect.value) {
+    const floors = Array.from({ length: 12 }, (_, i) => i + 1);
+    populateSelectOptions(floorSelect, floors);
+  } else {
+    clearAddressSelect(floorSelect, true);
+  }
+
+  clearAddressSelect(apartmentSelect, true);
+  updateAddressSearchBtn();
+});
+
+floorSelect.addEventListener("change", () => {
+  buildingError.classList.add("is-hidden");
+  buildingError.textContent = "";
+
+  if (floorSelect.value) {
+    populateSelectOptions(apartmentSelect, [1, 2, 3, 4]);
+  } else {
+    clearAddressSelect(apartmentSelect, true);
+  }
+
+  updateAddressSearchBtn();
+});
+
+apartmentSelect.addEventListener("change", () => {
+  buildingError.classList.add("is-hidden");
+  buildingError.textContent = "";
+  updateAddressSearchBtn();
+});
+
+addressResetBtn.addEventListener("click", resetAddressSearch);
+
+addressSearchBtn.addEventListener("click", () => {
+  if (addressSearchBtn.disabled) return;
+  openDateCaptcha({
+    lockDay: true,
+    lockMonth: true,
+    errorEl: buildingError,
+    onSuccess: showApartmentResult,
+  });
+});
+
+let lockCountdownInterval = null;
+
+function formatCountdown(seconds) {
+  const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
+  const secs = String(seconds % 60).padStart(2, "0");
+  return `${mins}:${secs}`;
+}
+
+function stopLockCountdown() {
+  if (lockCountdownInterval) {
+    clearInterval(lockCountdownInterval);
+    lockCountdownInterval = null;
+  }
+}
+
+function startLockCountdown() {
+  stopLockCountdown();
+  let remaining = 30;
+  lockTimerEls.forEach((el) => {
+    el.textContent = formatCountdown(remaining);
+  });
+
+  lockCountdownInterval = setInterval(() => {
+    remaining -= 1;
+    if (remaining <= 0) {
+      remaining = 0;
+      stopLockCountdown();
+    }
+    lockTimerEls.forEach((el) => {
+      el.textContent = formatCountdown(remaining);
+    });
+  }, 1000);
+}
+
+let currentDemoScreen = "project";
+
+function getSelectedPaymentMethod() {
+  const checked = document.querySelector('input[name="paymentMethod"]:checked');
+  return checked ? checked.value : "";
+}
+
+function getSelectedMethod() {
+  const checked = document.querySelector('input[name="selectionMethod"]:checked');
+  return checked ? checked.value : "";
+}
+
+function getStepbarIndexForScreen(screen) {
+  if (screen === "project" || screen === "payment" || screen === "method") return 1;
+  if (screen === "building") return 2;
+  return 3;
+}
+
+function goToDemoScreen(screen) {
+  currentDemoScreen = screen;
+
+  Object.entries(demoScreens).forEach(([key, el]) => {
+    el.classList.toggle("is-hidden", key !== screen);
+  });
+
+  if (screen === "method") {
+    startLockCountdown();
+  } else {
+    stopLockCountdown();
+  }
+
+  const step = getStepbarIndexForScreen(screen);
+
+  stepItems.forEach((item) => {
+    const itemStep = Number(item.dataset.step);
+    item.classList.toggle("is-active", itemStep === step);
+    item.classList.toggle("is-done", itemStep < step);
+  });
+
+  stepLines.forEach((line) => {
+    const lineStep = Number(line.dataset.line);
+    line.classList.toggle("is-done", lineStep < step);
+  });
+
+  if (projectSelect.value) {
+    paymentBreadcrumbProject.textContent = projectSelect.value;
+    methodBreadcrumbProject.textContent = projectSelect.value;
+    addressProjectTitle.textContent = projectSelect.value;
+  }
+
+  const payment = getSelectedPaymentMethod();
+  if (payment) {
+    methodBreadcrumbPayment.textContent = payment;
+  }
+
+  if (screen === "result") {
+    demoActionsEl.classList.add("is-hidden");
+  } else {
+    demoActionsEl.classList.remove("is-hidden");
+  }
+
+  if (screen === "project") {
+    demoNextBtn.classList.remove("is-hidden");
+    demoNextBtn.disabled = !projectSelect.value;
+  } else if (screen === "payment") {
+    demoNextBtn.classList.remove("is-hidden");
+    demoNextBtn.disabled = !payment;
+  } else if (screen === "method") {
+    demoNextBtn.classList.remove("is-hidden");
+    demoNextBtn.disabled = !getSelectedMethod();
+  } else if (screen === "building") {
+    demoNextBtn.classList.remove("is-hidden");
+    demoNextBtn.disabled = !selectedApartmentData;
+  } else {
+    demoNextBtn.classList.add("is-hidden");
+  }
+}
+
+function openDemoWizard() {
+  if (isCaptchaEnabled() && getCaptchaMode() === "birth" && !getSelectedBirthDate()) {
+    if (captchaSettingsError) {
+      captchaSettingsError.textContent =
+        "Doğum tarixi seçildiyi üçün əvvəlcə doğum tarixinizi (Gün, Ay, İl) tam daxil edin.";
+      captchaSettingsError.classList.remove("is-hidden");
+    }
+    if (birthDateSelects) {
+      birthDateSelects.classList.add("is-invalid");
+    }
+    if (birthDaySelect) {
+      birthDaySelect.focus();
+    }
+    return;
+  }
+
+  clearCaptchaSettingsError();
+  dashboardView.classList.add("is-hidden");
+  demoView.classList.remove("is-hidden");
+  step1Error.classList.add("is-hidden");
+  step1Error.textContent = "";
+  paymentError.classList.add("is-hidden");
+  paymentError.textContent = "";
+  methodError.classList.add("is-hidden");
+  methodError.textContent = "";
+  resetAddressSearch();
+  goToDemoScreen("project");
+  startDemoStopwatch();
+}
+
+function closeDemoWizard() {
+  stopLockCountdown();
+  hideDemoStopwatch();
+  demoView.classList.add("is-hidden");
+  dashboardView.classList.remove("is-hidden");
+}
+
+projectSelect.addEventListener("change", () => {
+  step1Error.classList.add("is-hidden");
+  step1Error.textContent = "";
+  if (currentDemoScreen === "project") {
+    demoNextBtn.disabled = !projectSelect.value;
+  }
+});
+
+paymentRadios.forEach((radio) => {
+  radio.addEventListener("change", () => {
+    paymentError.classList.add("is-hidden");
+    paymentError.textContent = "";
+    if (currentDemoScreen === "payment") {
+      demoNextBtn.disabled = !getSelectedPaymentMethod();
+    }
+  });
+});
+
+methodRadios.forEach((radio) => {
+  radio.addEventListener("change", () => {
+    methodError.classList.add("is-hidden");
+    methodError.textContent = "";
+    if (methodActiveCard) {
+      methodActiveCard.classList.toggle("is-selected", radio.checked);
+    }
+    if (currentDemoScreen === "method") {
+      demoNextBtn.disabled = !getSelectedMethod();
+    }
+  });
+});
+
+demoPrevBtn.addEventListener("click", () => {
+  if (currentDemoScreen === "project") {
+    closeDemoWizard();
+  } else if (currentDemoScreen === "payment") {
+    paymentError.classList.add("is-hidden");
+    paymentError.textContent = "";
+    goToDemoScreen("project");
+  } else if (currentDemoScreen === "method") {
+    methodError.classList.add("is-hidden");
+    methodError.textContent = "";
+    goToDemoScreen("payment");
+  } else if (currentDemoScreen === "building") {
+    goToDemoScreen("method");
+  } else {
+    goToDemoScreen("building");
+  }
+});
+
+demoNextBtn.addEventListener("click", () => {
+  if (currentDemoScreen === "project") {
+    if (!projectSelect.value) return;
+    openDateCaptchaForStep1();
+    return;
+  }
+  if (currentDemoScreen === "payment") {
+    if (!getSelectedPaymentMethod()) return;
+    openDateCaptchaForPayment();
+    return;
+  }
+  if (currentDemoScreen === "method") {
+    if (!getSelectedMethod()) return;
+    openDateCaptchaForMethod();
+    return;
+  }
+  if (currentDemoScreen === "building") {
+    openApartmentDetail();
+  }
+});
+
+const siteLogoBtn = document.getElementById("siteLogoBtn");
+if (siteLogoBtn) {
+  siteLogoBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    closeDemoWizard();
+  });
+}
+
+detailBackBtn.addEventListener("click", () => {
+  goToDemoScreen("building");
+});
+
+detailPlanBtn.addEventListener("click", () => {
+  const planEl = document.querySelector(".apt-floorplan");
+  if (planEl) {
+    planEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+});
+
+document.querySelectorAll(".dash-card").forEach((card) => {
+  if (card.classList.contains("dash-card--disabled")) {
+    return;
+  }
+
+  const handleOpen = () => {
+    if (card.dataset.title === "Demo satış") {
+      openDemoWizard();
+    }
+  };
+
+  card.addEventListener("click", handleOpen);
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      handleOpen();
+    }
+  });
+});
+
+document.querySelectorAll(".pill-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const action = btn.dataset.action;
+    const topic = btn.dataset.topic;
+    const typeText = action === "video" ? "Video təlimat" : "İstifadə təlimatı (PDF)";
+    openModal(typeText, `"${topic}" üzrə ${typeText.toLowerCase()} nümunə interfeysdə bağlıdır.`);
+  });
+});
+
+refreshBtn.addEventListener("click", () => {
+  refreshBtn.classList.remove("is-spinning");
+  void refreshBtn.offsetWidth;
+  refreshBtn.classList.add("is-spinning");
+});
+
+refreshBtn.addEventListener("animationend", () => {
+  refreshBtn.classList.remove("is-spinning");
+});
+
+modalCloseBtn.addEventListener("click", closeModal);
+modalOkBtn.addEventListener("click", closeModal);
+previewModal.addEventListener("click", (event) => {
+  if (event.target === previewModal) {
+    closeModal();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (!keypadModal.classList.contains("is-hidden")) {
+    if (event.key === "Escape") {
+      closeKeypadCaptcha();
+      return;
+    }
+    event.preventDefault();
+    return;
+  }
+
+  if (event.key === "Escape" && !previewModal.classList.contains("is-hidden")) {
+    closeModal();
+  }
+});
