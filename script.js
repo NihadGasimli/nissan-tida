@@ -1,3 +1,6 @@
+(() => {
+"use strict";
+
 const tabButtons = document.querySelectorAll(".segmented-tabs__btn");
 const personalPanel = document.getElementById("panel-personal");
 const contactPanel = document.getElementById("panel-contact");
@@ -54,6 +57,7 @@ const detailInnerAreaVal = document.getElementById("detailInnerAreaVal");
 const detailPriceVal = document.getElementById("detailPriceVal");
 const detailRoomsList = document.getElementById("detailRoomsList");
 const detailBackBtn = document.getElementById("detailBackBtn");
+const detailHomeBtn = document.getElementById("detailHomeBtn");
 const detailPlanBtn = document.getElementById("detailPlanBtn");
 const demoActionsEl = document.querySelector(".demo-actions");
 const demoTimerFooter = document.getElementById("demoTimerFooter");
@@ -96,7 +100,7 @@ function startDemoStopwatch() {
 }
 
 function stopDemoStopwatch() {
-  if (!demoStopwatchInterval) return;
+  if (!demoStopwatchInterval) return 0;
   clearInterval(demoStopwatchInterval);
   demoStopwatchInterval = null;
   const elapsed = performance.now() - demoStopwatchStartMs;
@@ -109,6 +113,7 @@ function stopDemoStopwatch() {
   if (demoTimerFooter) {
     demoTimerFooter.classList.add("is-finished");
   }
+  return elapsed;
 }
 
 function hideDemoStopwatch() {
@@ -467,14 +472,15 @@ function clearCaptchaSettingsError() {
 function syncCaptchaSettingsUI() {
   const enabled = isCaptchaEnabled();
   const mode = getCaptchaMode();
+  const needsBirthDate = mode === "birth" || mode === "random";
 
   if (captchaModeRow) {
     captchaModeRow.classList.toggle("is-disabled", !enabled);
   }
   if (birthDateWrap) {
-    birthDateWrap.classList.toggle("is-hidden", mode !== "birth");
+    birthDateWrap.classList.toggle("is-hidden", !needsBirthDate);
   }
-  if (mode !== "birth" || !enabled) {
+  if (!needsBirthDate || !enabled) {
     clearCaptchaSettingsError();
   }
 }
@@ -529,8 +535,22 @@ if (captchaToggle) {
 }
 
 function getExpectedCaptchaDate() {
+  let mode = getCaptchaMode();
+  if (mode === "random") {
+    mode = Math.random() < 0.5 ? "birth" : "game";
+  }
+
+  if (mode === "game") {
+    return {
+      title: "Oyun tarixini (16 Dekabr 2026) aşağıdakı düymələr vasitəsilə daxil edin",
+      expectedDay: "16",
+      expectedMonth: AZ_MONTHS[11],
+      expectedYear: "2026",
+    };
+  }
+
   const birthDate = getSelectedBirthDate();
-  if (getCaptchaMode() === "birth" && birthDate) {
+  if (mode === "birth" && birthDate) {
     const [year, month, day] = birthDate.split("-");
     return {
       title: "Doğum tarixinizi aşağıdakı düymələr vasitəsilə daxil edin",
@@ -597,11 +617,29 @@ function openDateCaptcha({ lockDay = false, lockMonth = false, errorEl, onSucces
   });
 }
 
+let activeDemoSessionId = null;
+const verifiedSteps = {
+  project: false,
+  payment: false,
+  method: false,
+  building: false,
+};
+
+function resetVerifiedSteps() {
+  verifiedSteps.project = false;
+  verifiedSteps.payment = false;
+  verifiedSteps.method = false;
+  verifiedSteps.building = false;
+}
+
 function openDateCaptchaForStep1() {
   openDateCaptcha({
     lockDay: false,
     errorEl: step1Error,
-    onSuccess: () => goToDemoScreen("payment"),
+    onSuccess: () => {
+      verifiedSteps.project = true;
+      goToDemoScreen("payment");
+    },
   });
 }
 
@@ -609,7 +647,10 @@ function openDateCaptchaForPayment() {
   openDateCaptcha({
     lockDay: true,
     errorEl: paymentError,
-    onSuccess: () => goToDemoScreen("method"),
+    onSuccess: () => {
+      verifiedSteps.payment = true;
+      goToDemoScreen("method");
+    },
   });
 }
 
@@ -617,7 +658,10 @@ function openDateCaptchaForMethod() {
   openDateCaptcha({
     lockMonth: true,
     errorEl: methodError,
-    onSuccess: () => goToDemoScreen("building"),
+    onSuccess: () => {
+      verifiedSteps.method = true;
+      goToDemoScreen("building");
+    },
   });
 }
 
@@ -768,9 +812,22 @@ function resetAddressSearch() {
 }
 
 function openApartmentDetail() {
-  if (!selectedApartmentData) return;
-  stopDemoStopwatch();
+  if (!currentUser || !selectedApartmentData) return;
+  if (
+    !verifiedSteps.project ||
+    !verifiedSteps.payment ||
+    !verifiedSteps.method ||
+    !verifiedSteps.building
+  ) {
+    return;
+  }
+
+  const elapsedMs = stopDemoStopwatch();
   const { project, building, entrance, floor, apartment, spec } = selectedApartmentData;
+
+  if (elapsedMs > 0) {
+    submitLeaderboardScore(project);
+  }
 
   detailProjectTitle.textContent = project;
   detailBuildingVal.textContent = building;
@@ -893,7 +950,10 @@ addressSearchBtn.addEventListener("click", () => {
     lockDay: true,
     lockMonth: true,
     errorEl: buildingError,
-    onSuccess: showApartmentResult,
+    onSuccess: () => {
+      verifiedSteps.building = true;
+      showApartmentResult();
+    },
   });
 });
 
@@ -950,6 +1010,12 @@ function getStepbarIndexForScreen(screen) {
 }
 
 function goToDemoScreen(screen) {
+  if (!currentUser) return;
+  if (screen === "payment" && !verifiedSteps.project) return;
+  if (screen === "method" && (!verifiedSteps.project || !verifiedSteps.payment)) return;
+  if (screen === "building" && (!verifiedSteps.project || !verifiedSteps.payment || !verifiedSteps.method)) return;
+  if (screen === "result" && (!verifiedSteps.project || !verifiedSteps.payment || !verifiedSteps.method || !verifiedSteps.building)) return;
+
   currentDemoScreen = screen;
 
   Object.entries(demoScreens).forEach(([key, el]) => {
@@ -1009,11 +1075,38 @@ function goToDemoScreen(screen) {
   }
 }
 
+function resetDemoWizardSelections() {
+  resetVerifiedSteps();
+  activeDemoSessionId = null;
+  if (projectSelect) {
+    projectSelect.value = "";
+  }
+  paymentRadios.forEach((radio) => {
+    radio.checked = false;
+  });
+  methodRadios.forEach((radio) => {
+    radio.checked = false;
+  });
+  step1Error.classList.add("is-hidden");
+  step1Error.textContent = "";
+  paymentError.classList.add("is-hidden");
+  paymentError.textContent = "";
+  methodError.classList.add("is-hidden");
+  methodError.textContent = "";
+  resetAddressSearch();
+}
+
 function openDemoWizard() {
-  if (isCaptchaEnabled() && getCaptchaMode() === "birth" && !getSelectedBirthDate()) {
+  if (!currentUser) {
+    openAuthModal();
+    return;
+  }
+
+  const mode = getCaptchaMode();
+  if (isCaptchaEnabled() && (mode === "birth" || mode === "random") && !getSelectedBirthDate()) {
     if (captchaSettingsError) {
       captchaSettingsError.textContent =
-        "Doğum tarixi seçildiyi üçün əvvəlcə doğum tarixinizi (Gün, Ay, İl) tam daxil edin.";
+        "Doğum tarixi və ya Random seçildiyi üçün əvvəlcə doğum tarixinizi (Gün, Ay, İl) tam daxil edin.";
       captchaSettingsError.classList.remove("is-hidden");
     }
     if (birthDateSelects) {
@@ -1028,13 +1121,8 @@ function openDemoWizard() {
   clearCaptchaSettingsError();
   dashboardView.classList.add("is-hidden");
   demoView.classList.remove("is-hidden");
-  step1Error.classList.add("is-hidden");
-  step1Error.textContent = "";
-  paymentError.classList.add("is-hidden");
-  paymentError.textContent = "";
-  methodError.classList.add("is-hidden");
-  methodError.textContent = "";
-  resetAddressSearch();
+  resetDemoWizardSelections();
+  startDemoSession();
   goToDemoScreen("project");
   startDemoStopwatch();
 }
@@ -1042,8 +1130,10 @@ function openDemoWizard() {
 function closeDemoWizard() {
   stopLockCountdown();
   hideDemoStopwatch();
+  resetDemoWizardSelections();
   demoView.classList.add("is-hidden");
   dashboardView.classList.remove("is-hidden");
+  loadLeaderboard();
 }
 
 projectSelect.addEventListener("change", () => {
@@ -1128,6 +1218,12 @@ detailBackBtn.addEventListener("click", () => {
   goToDemoScreen("building");
 });
 
+if (detailHomeBtn) {
+  detailHomeBtn.addEventListener("click", () => {
+    closeDemoWizard();
+  });
+}
+
 detailPlanBtn.addEventListener("click", () => {
   const planEl = document.querySelector(".apt-floorplan");
   if (planEl) {
@@ -1196,3 +1292,371 @@ document.addEventListener("keydown", (event) => {
     closeModal();
   }
 });
+
+/* =========================================================
+   Auth (Username / Password) & Leaderboard (Supabase)
+   ========================================================= */
+const authModal = document.getElementById("authModal");
+const authTabLogin = document.getElementById("authTabLogin");
+const authTabRegister = document.getElementById("authTabRegister");
+const authForm = document.getElementById("authForm");
+const authUsernameInput = document.getElementById("authUsernameInput");
+const authPasswordInput = document.getElementById("authPasswordInput");
+const authPasswordToggle = document.getElementById("authPasswordToggle");
+const authError = document.getElementById("authError");
+const authSubmitBtn = document.getElementById("authSubmitBtn");
+const headerUsername = document.getElementById("headerUsername");
+const logoutBtn = document.getElementById("logoutBtn");
+const leaderboardBody = document.getElementById("leaderboardBody");
+const leaderboardRefreshBtn = document.getElementById("leaderboardRefreshBtn");
+
+let currentUser = null;
+let authMode = "login";
+
+function setAuthError(message) {
+  if (!authError) return;
+  if (!message) {
+    authError.textContent = "";
+    authError.classList.add("is-hidden");
+    return;
+  }
+  authError.textContent = message;
+  authError.classList.remove("is-hidden");
+}
+
+function setAuthMode(mode) {
+  authMode = mode === "register" ? "register" : "login";
+  const isRegister = authMode === "register";
+
+  authTabLogin.classList.toggle("is-active", !isRegister);
+  authTabLogin.setAttribute("aria-selected", String(!isRegister));
+  authTabRegister.classList.toggle("is-active", isRegister);
+  authTabRegister.setAttribute("aria-selected", String(isRegister));
+
+  authSubmitBtn.textContent = isRegister ? "Hesab yarat və daxil ol" : "Daxil ol";
+  authPasswordInput.setAttribute("autocomplete", isRegister ? "new-password" : "current-password");
+  setAuthError("");
+}
+
+function setPasswordVisibility(visible) {
+  if (!authPasswordInput || !authPasswordToggle) return;
+  authPasswordInput.type = visible ? "text" : "password";
+  authPasswordToggle.setAttribute("aria-pressed", String(visible));
+  authPasswordToggle.setAttribute("aria-label", visible ? "Şifrəni gizlət" : "Şifrəni göstər");
+
+  const openEye = authPasswordToggle.querySelector(".auth-eye-open");
+  const closedEye = authPasswordToggle.querySelector(".auth-eye-closed");
+  if (openEye) openEye.classList.toggle("is-hidden", visible);
+  if (closedEye) closedEye.classList.toggle("is-hidden", !visible);
+}
+
+function openAuthModal() {
+  setAuthError("");
+  setPasswordVisibility(false);
+  authModal.classList.remove("is-hidden");
+  setTimeout(() => authUsernameInput.focus(), 50);
+}
+
+function closeAuthModal() {
+  authModal.classList.add("is-hidden");
+}
+
+function updateHeaderUserUI() {
+  if (currentUser) {
+    headerUsername.textContent = currentUser.username;
+    logoutBtn.classList.remove("is-hidden");
+  } else {
+    headerUsername.textContent = "Qonaq";
+    logoutBtn.classList.add("is-hidden");
+  }
+}
+
+function getCurrentCaptchaLabel() {
+  if (!isCaptchaEnabled()) return "Captcha-sız";
+  const mode = getCaptchaMode();
+  if (mode === "birth") return "Doğum tarixi";
+  if (mode === "game") return "Oyun tarixi";
+  if (mode === "random") return "Random";
+  return "Günün tarixi";
+}
+
+function getCaptchaBadgeClass(label) {
+  if (label === "Doğum tarixi") return "leaderboard-captcha-badge leaderboard-captcha-badge--birth";
+  if (label === "Oyun tarixi") return "leaderboard-captcha-badge leaderboard-captcha-badge--game";
+  if (label === "Random") return "leaderboard-captcha-badge leaderboard-captcha-badge--random";
+  if (label === "Captcha-sız") return "leaderboard-captcha-badge leaderboard-captcha-badge--none";
+  return "leaderboard-captcha-badge";
+}
+
+function formatLeaderboardDuration(ms) {
+  const totalSeconds = ms / 1000;
+  if (totalSeconds < 60) {
+    return `${totalSeconds.toFixed(1)} san`;
+  }
+  return formatStopwatch(ms);
+}
+
+async function startDemoSession() {
+  if (!currentUser || !currentUser.session_token || !window.supabaseClient) return;
+  activeDemoSessionId = null;
+
+  const { data, error } = await window.supabaseClient.rpc("start_demo_session", {
+    p_user_id: currentUser.id,
+    p_session_token: currentUser.session_token,
+  });
+
+  if (error || !data?.ok || !data.session_id) {
+    console.error("Demo sessiyası başlana bilmədi:", error || data?.error);
+    return;
+  }
+
+  activeDemoSessionId = data.session_id;
+}
+
+async function submitLeaderboardScore(projectName) {
+  if (!currentUser || !currentUser.session_token || !activeDemoSessionId || !window.supabaseClient) {
+    return;
+  }
+
+  const sessionIdToSubmit = activeDemoSessionId;
+  activeDemoSessionId = null;
+
+  const captchaLabel = getCurrentCaptchaLabel();
+  const paymentRaw = getSelectedPaymentMethod();
+  const paymentLabel = paymentRaw === "mortgage" ? "İpoteka" : paymentRaw === "cash" ? "Nağd" : null;
+
+  const { data, error } = await window.supabaseClient.rpc("submit_leaderboard_score", {
+    p_user_id: currentUser.id,
+    p_session_token: currentUser.session_token,
+    p_session_id: sessionIdToSubmit,
+    p_captcha_mode: captchaLabel,
+    p_project_name: projectName || null,
+    p_payment_method: paymentLabel,
+  });
+
+  if (error || !data?.ok) {
+    console.error("Leaderboard nəticəsi yazılmadı:", error || data?.error);
+    return;
+  }
+
+  loadLeaderboard();
+}
+
+async function loadLeaderboard() {
+  if (!leaderboardBody) return;
+
+  if (!window.supabaseClient) {
+    leaderboardBody.innerHTML = '<p class="leaderboard-state leaderboard-state--error">Supabase bağlantısı tapılmadı.</p>';
+    return;
+  }
+
+  if (leaderboardRefreshBtn) {
+    leaderboardRefreshBtn.disabled = true;
+  }
+
+  const { data, error } = await window.supabaseClient
+    .from("leaderboard_entries")
+    .select("id, username, duration_ms, captcha_mode, project_name, payment_method, created_at")
+    .order("duration_ms", { ascending: true })
+    .order("created_at", { ascending: true })
+    .limit(20);
+
+  if (leaderboardRefreshBtn) {
+    leaderboardRefreshBtn.disabled = false;
+  }
+
+  if (error) {
+    console.error("Leaderboard yüklənmədi:", error);
+    leaderboardBody.innerHTML = '<p class="leaderboard-state leaderboard-state--error">Liderlər cədvəli yüklənmədi. Supabase SQL quraşdırmasını yoxlayın.</p>';
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    leaderboardBody.innerHTML = '<p class="leaderboard-state">Hələ nəticə yoxdur. İlk nəticəni siz qeydə alın!</p>';
+    return;
+  }
+
+  leaderboardBody.innerHTML = "";
+  data.forEach((entry, index) => {
+    const rank = index + 1;
+    const row = document.createElement("div");
+    row.className = "leaderboard-row";
+    if (currentUser && entry.username.toLowerCase() === currentUser.username.toLowerCase()) {
+      row.classList.add("is-me");
+    }
+
+    const rankEl = document.createElement("span");
+    rankEl.className = `leaderboard-rank${rank <= 3 ? ` leaderboard-rank--${rank}` : ""}`;
+    rankEl.textContent = String(rank);
+
+    const userEl = document.createElement("div");
+    userEl.className = "leaderboard-user";
+
+    const nameEl = document.createElement("div");
+    nameEl.className = "leaderboard-user__name";
+    nameEl.textContent = entry.username;
+
+    const metaEl = document.createElement("div");
+    metaEl.className = "leaderboard-user__meta";
+
+    const badgeEl = document.createElement("span");
+    badgeEl.className = getCaptchaBadgeClass(entry.captcha_mode);
+    badgeEl.textContent = entry.captcha_mode;
+    metaEl.appendChild(badgeEl);
+
+    const extraParts = [entry.project_name, entry.payment_method].filter(Boolean);
+    if (extraParts.length > 0) {
+      const extraEl = document.createElement("span");
+      extraEl.textContent = extraParts.join(" • ");
+      metaEl.appendChild(extraEl);
+    }
+
+    userEl.appendChild(nameEl);
+    userEl.appendChild(metaEl);
+
+    const timeEl = document.createElement("span");
+    timeEl.className = "leaderboard-time";
+    timeEl.textContent = formatLeaderboardDuration(entry.duration_ms);
+
+    row.appendChild(rankEl);
+    row.appendChild(userEl);
+    row.appendChild(timeEl);
+    leaderboardBody.appendChild(row);
+  });
+}
+
+if (authTabLogin && authTabRegister) {
+  authTabLogin.addEventListener("click", () => setAuthMode("login"));
+  authTabRegister.addEventListener("click", () => setAuthMode("register"));
+}
+
+if (authPasswordToggle) {
+  authPasswordToggle.addEventListener("click", () => {
+    const isCurrentlyVisible = authPasswordInput.type === "text";
+    setPasswordVisibility(!isCurrentlyVisible);
+  });
+}
+
+if (authForm) {
+  authForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    setAuthError("");
+
+    const username = authUsernameInput.value.trim();
+    const password = authPasswordInput.value;
+
+    if (username.length < 3) {
+      setAuthError("İstifadəçi adı ən azı 3 simvol olmalıdır.");
+      return;
+    }
+
+    if (password.length < 4) {
+      setAuthError("Şifrə ən azı 4 simvol olmalıdır.");
+      return;
+    }
+
+    if (!window.supabaseClient) {
+      setAuthError("Supabase bağlantısı mövcud deyil.");
+      return;
+    }
+
+    authSubmitBtn.disabled = true;
+    const rpcName = authMode === "register" ? "register_user" : "login_user";
+
+    const { data, error } = await window.supabaseClient.rpc(rpcName, {
+      p_username: username,
+      p_password: password,
+    });
+
+    authSubmitBtn.disabled = false;
+
+    if (error) {
+      console.error("Auth xətası:", error);
+      setAuthError("Server xətası baş verdi. Supabase SQL skriptinin işə salındığından əmin olun.");
+      return;
+    }
+
+    if (!data?.ok || !data.user) {
+      setAuthError(data?.error || "Giriş mümkün olmadı.");
+      return;
+    }
+
+    currentUser = data.user;
+    authPasswordInput.value = "";
+    updateHeaderUserUI();
+    closeAuthModal();
+    loadLeaderboard();
+  });
+}
+
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", () => {
+    currentUser = null;
+    closeDemoWizard();
+    updateHeaderUserUI();
+    setAuthMode("login");
+    openAuthModal();
+  });
+}
+
+if (leaderboardRefreshBtn) {
+  leaderboardRefreshBtn.addEventListener("click", () => {
+    loadLeaderboard();
+  });
+}
+
+updateHeaderUserUI();
+openAuthModal();
+loadLeaderboard();
+
+/* =========================================================
+   F12 / DOM Tampering Protection
+   ========================================================= */
+document.addEventListener("contextmenu", (event) => {
+  event.preventDefault();
+});
+
+document.addEventListener(
+  "keydown",
+  (event) => {
+    const key = event.key ? event.key.toUpperCase() : "";
+    if (
+      key === "F12" ||
+      (event.ctrlKey && event.shiftKey && (key === "I" || key === "J" || key === "C")) ||
+      (event.ctrlKey && key === "U")
+    ) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  },
+  true
+);
+
+const domGuardObserver = new MutationObserver(() => {
+  if (!currentUser) {
+    if (!document.body.contains(authModal)) {
+      window.location.reload();
+      return;
+    }
+    if (authModal.classList.contains("is-hidden")) {
+      authModal.classList.remove("is-hidden");
+    }
+    if (authModal.style.display === "none" || authModal.style.visibility === "hidden") {
+      authModal.style.display = "";
+      authModal.style.visibility = "";
+    }
+    if (!demoView.classList.contains("is-hidden")) {
+      demoView.classList.add("is-hidden");
+      dashboardView.classList.remove("is-hidden");
+    }
+  }
+});
+
+domGuardObserver.observe(document.body, {
+  childList: true,
+  subtree: true,
+  attributes: true,
+  attributeFilter: ["class", "style"],
+});
+
+})();
