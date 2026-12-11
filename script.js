@@ -665,97 +665,127 @@ function openDateCaptchaForMethod() {
   });
 }
 
-const BUILDING_NUMBERS = [
-  1, 2, 5, 8, 9,
-  12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28,
-];
-
-const BUILDING_ENTRANCES = {
-  1: 3,
-  2: 7,
-  5: 2,
-  8: 5,
-  9: 1,
-  12: 4,
-  13: 6,
-  14: 8,
-  15: 9,
-  16: 10,
-  17: 11,
-  18: 12,
-  19: 13,
-  20: 14,
-  21: 15,
-  22: 16,
-  23: 17,
-  24: 18,
-  25: 19,
-  26: 20,
-  27: 21,
-  28: 22,
+// === Binəqədi YK – 839 mənzil siyahısı ===
+const S = {
+  a: { rooms: 3, outerArea: "88.9 m²", area: "75.2 m²", price: "101 520 AZN", breakdown: [{ name: "1. Dəhliz", area: "8.0 m²" }, { name: "2. Qonaq otağı", area: "18.5 m²" }, { name: "3. Mətbəx", area: "10.2 m²" }, { name: "4. Yataq otağı", area: "14.0 m²" }, { name: "5. Yataq otağı", area: "12.0 m²" }, { name: "6. San. qovşağı", area: "2.5 m²" }, { name: "7. San. qovşağı", area: "3.5 m²" }, { name: "8. Eyvan", area: "6.5 m²" }] },
+  b: { rooms: 3, outerArea: "91.2 m²", area: "76.7 m²", price: "103 545 AZN", breakdown: [{ name: "1. Dəhliz", area: "8.2 m²" }, { name: "2. Qonaq otağı", area: "19.0 m²" }, { name: "3. Mətbəx", area: "10.5 m²" }, { name: "4. Yataq otağı", area: "14.5 m²" }, { name: "5. Yataq otağı", area: "12.5 m²" }, { name: "6. San. qovşağı", area: "2.5 m²" }, { name: "7. San. qovşağı", area: "3.5 m²" }, { name: "8. Eyvan", area: "6.0 m²" }] },
+  c: { rooms: 3, outerArea: "87.7 m²", area: "73.4 m²", price: "99 090 AZN", breakdown: [{ name: "1. Dəhliz", area: "7.8 m²" }, { name: "2. Qonaq otağı", area: "18.0 m²" }, { name: "3. Mətbəx", area: "10.0 m²" }, { name: "4. Yataq otağı", area: "13.5 m²" }, { name: "5. Yataq otağı", area: "11.8 m²" }, { name: "6. San. qovşağı", area: "2.5 m²" }, { name: "7. San. qovşağı", area: "3.3 m²" }, { name: "8. Eyvan", area: "6.5 m²" }] },
+  d: { rooms: 4, outerArea: "119.5 m²", area: "99 m²", price: "133 650 AZN", breakdown: [{ name: "1. Dəhliz", area: "10.5 m²" }, { name: "2. Qonaq otağı", area: "22.0 m²" }, { name: "3. Mətbəx", area: "12.5 m²" }, { name: "4. Yataq otağı", area: "16.0 m²" }, { name: "5. Yataq otağı", area: "14.0 m²" }, { name: "6. Yataq otağı", area: "13.0 m²" }, { name: "7. San. qovşağı", area: "3.0 m²" }, { name: "8. San. qovşağı", area: "4.0 m²" }, { name: "9. Eyvan", area: "4.0 m²" }] },
+  e: { rooms: 3, outerArea: "85.2 m²", area: "72.9 m²", price: "98 415 AZN", breakdown: [{ name: "1. Dəhliz", area: "7.5 m²" }, { name: "2. Qonaq otağı", area: "17.8 m²" }, { name: "3. Mətbəx", area: "9.8 m²" }, { name: "4. Yataq otağı", area: "13.8 m²" }, { name: "5. Yataq otağı", area: "11.8 m²" }, { name: "6. San. qovşağı", area: "2.5 m²" }, { name: "7. San. qovşağı", area: "3.2 m²" }, { name: "8. Eyvan", area: "6.5 m²" }] },
+  f: { rooms: 5, outerArea: "184.2 m²", area: "156.5 m²", price: "211 275 AZN", breakdown: [{ name: "1. Dəhliz", area: "15.5 m²" }, { name: "2. Qonaq otağı", area: "32.0 m²" }, { name: "3. Mətbəx", area: "18.0 m²" }, { name: "4. Yataq otağı", area: "20.0 m²" }, { name: "5. Yataq otağı", area: "18.0 m²" }, { name: "6. Yataq otağı", area: "16.0 m²" }, { name: "7. Yataq otağı", area: "14.5 m²" }, { name: "8. San. qovşağı", area: "5.0 m²" }, { name: "9. San. qovşağı", area: "6.0 m²" }, { name: "10. Eyvan", area: "7.0 m²" }, { name: "11. Eyvan", area: "4.5 m²" }] },
+  g: { rooms: 3, outerArea: "88.5 m²", area: "74 m²", price: "99 900 AZN", breakdown: [{ name: "1. Dəhliz", area: "8.0 m²" }, { name: "2. Qonaq otağı", area: "18.0 m²" }, { name: "3. Mətbəx", area: "10.0 m²" }, { name: "4. Yataq otağı", area: "13.8 m²" }, { name: "5. Yataq otağı", area: "11.8 m²" }, { name: "6. San. qovşağı", area: "2.5 m²" }, { name: "7. San. qovşağı", area: "3.4 m²" }, { name: "8. Eyvan", area: "6.5 m²" }] },
 };
 
-const APARTMENT_TEMPLATES = {
+function _fl(start, end, apts) {
+  const r = {};
+  for (let i = start; i <= end; i++) r[i] = apts;
+  return r;
+}
+
+const APARTMENTS_DATA = {
   1: {
-    rooms: 3,
-    outerArea: "88.9 m²",
-    area: "75.2 m²",
-    price: "101520 AZN",
-    breakdown: [
-      { name: "1. Dəhliz", area: "10.1 m²" },
-      { name: "2. Qonaq otağı", area: "18.8 m²" },
-      { name: "3. Mətbəx", area: "10.5 m²" },
-      { name: "4. Yataq otağı", area: "14.2 m²" },
-      { name: "5. Yataq otağı", area: "12.3 m²" },
-      { name: "6. Sanitar qovşağı", area: "2 m²" },
-      { name: "7. Sanitar qovşağı", area: "2.7 m²" },
-      { name: "8. Eyvan", area: "3.5 m²" },
-      { name: "9. Eyvan", area: "1.1 m²" },
-    ],
+    3: _fl(2, 9, { 1: S.f, 2: S.g }),
+    5: _fl(2, 9, { 1: S.g, 2: S.f }),
   },
   2: {
-    rooms: 2,
-    outerArea: "68.5 m²",
-    area: "58.4 m²",
-    price: "78840 AZN",
-    breakdown: [
-      { name: "1. Dəhliz", area: "8.2 m²" },
-      { name: "2. Qonaq otağı", area: "17.4 m²" },
-      { name: "3. Mətbəx", area: "9.8 m²" },
-      { name: "4. Yataq otağı", area: "15.1 m²" },
-      { name: "5. Sanitar qovşağı", area: "4.2 m²" },
-      { name: "6. Eyvan", area: "3.7 m²" },
-    ],
+    7: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
   },
-  3: {
-    rooms: 1,
-    outerArea: "52.4 m²",
-    area: "44.8 m²",
-    price: "60480 AZN",
-    breakdown: [
-      { name: "1. Dəhliz", area: "6.5 m²" },
-      { name: "2. Qonaq otağı", area: "19.2 m²" },
-      { name: "3. Mətbəx", area: "11.3 m²" },
-      { name: "4. Sanitar qovşağı", area: "4.4 m²" },
-      { name: "5. Eyvan", area: "3.4 m²" },
-    ],
+  5: {
+    17: {
+      6: { 2: S.b, 3: S.b },
+      7: { 2: S.b, 3: S.b },
+      8: { 2: S.b, 3: S.b },
+      11: { 2: S.b, 3: S.b, 4: S.a },
+      12: { 1: S.a, 2: S.b, 3: S.b, 4: S.a },
+    },
   },
-  4: {
-    rooms: 3,
-    outerArea: "96.2 m²",
-    area: "82.6 m²",
-    price: "111510 AZN",
-    breakdown: [
-      { name: "1. Dəhliz", area: "11.0 m²" },
-      { name: "2. Qonaq otağı", area: "20.4 m²" },
-      { name: "3. Mətbəx", area: "11.8 m²" },
-      { name: "4. Yataq otağı", area: "15.6 m²" },
-      { name: "5. Yataq otağı", area: "13.5 m²" },
-      { name: "6. Sanitar qovşağı", area: "2.3 m²" },
-      { name: "7. Sanitar qovşağı", area: "3.1 m²" },
-      { name: "8. Eyvan", area: "3.6 m²" },
-      { name: "9. Eyvan", area: "1.3 m²" },
-    ],
+  8: {
+    612: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
+  },
+  9: {
+    600: { 1: { 1: S.e, 3: S.d }, 9: { 1: S.e, 3: S.d } },
+    602: { 1: { 1: S.d, 3: S.e }, 9: { 1: S.d, 3: S.e } },
+  },
+  12: {
+    12: _fl(1, 9, { 1: S.e, 3: S.d }),
+    14: _fl(1, 9, { 1: S.d, 3: S.e }),
+  },
+  13: {
+    11: _fl(1, 9, { 1: S.d, 3: S.e }),
+    13: _fl(1, 9, { 1: S.e, 3: S.d }),
+  },
+  14: {
+    7: Object.assign(
+      { 1: { 1: S.a, 2: S.b }, 2: { 1: S.a, 2: S.b, 3: S.b, 4: S.c } },
+      _fl(3, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a })
+    ),
+  },
+  15: {
+    9: Object.assign(
+      { 2: { 1: S.c, 2: S.b, 3: S.b, 4: S.c } },
+      _fl(3, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a })
+    ),
+  },
+  16: {
+    10: Object.assign(
+      { 1: { 1: S.b, 2: S.a }, 2: { 1: S.c, 2: S.b, 3: S.b, 4: S.a } },
+      _fl(3, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a })
+    ),
+  },
+  17: {
+    21: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
+  },
+  18: {
+    23: _fl(1, 9, { 1: S.d, 3: S.e }),
+    25: _fl(1, 9, { 1: S.e, 3: S.d }),
+  },
+  19: {
+    27: _fl(1, 9, { 1: S.d, 3: S.e }),
+    29: _fl(1, 9, { 1: S.e, 3: S.d }),
+  },
+  20: {
+    31: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
+  },
+  21: {
+    33: _fl(1, 9, { 1: S.d, 3: S.e }),
+    35: _fl(1, 9, { 1: S.e, 3: S.d }),
+  },
+  22: {
+    37: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
+  },
+  23: {
+    30: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
+  },
+  24: {
+    22: _fl(1, 9, { 1: S.d, 3: S.e }),
+    24: _fl(1, 9, { 1: S.e, 3: S.d }),
+  },
+  25: {
+    26: {
+      1: { 3: S.e }, 2: { 3: S.e }, 3: { 3: S.e },
+      4: { 1: S.d, 3: S.e }, 5: { 1: S.d, 3: S.e }, 6: { 1: S.d, 3: S.e },
+      7: { 3: S.e }, 8: { 3: S.e }, 9: { 3: S.e },
+    },
+    28: {
+      1: { 1: S.e }, 2: { 1: S.e }, 3: { 1: S.e },
+      4: { 1: S.e, 3: S.d }, 5: { 1: S.e, 3: S.d }, 6: { 1: S.e, 3: S.d },
+      7: { 1: S.e, 3: S.d }, 8: { 1: S.e, 3: S.d }, 9: { 1: S.e, 3: S.d },
+    },
+  },
+  26: {
+    32: Object.assign(
+      _fl(1, 6, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
+      { 7: { 1: S.a, 2: S.b, 4: S.a } },
+      _fl(8, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a })
+    ),
+  },
+  27: {
+    14: _fl(1, 9, { 1: S.d, 3: S.e }),
+    16: _fl(1, 9, { 1: S.e, 3: S.d }),
+  },
+  28: {
+    18: _fl(1, 9, { 1: S.d, 3: S.e }),
+    20: _fl(1, 9, { 1: S.e, 3: S.d }),
   },
 };
 
@@ -777,7 +807,8 @@ function populateSelectOptions(selectEl, values) {
 }
 
 function populateAddressSelects() {
-  populateSelectOptions(buildingSelect, BUILDING_NUMBERS);
+  const buildings = Object.keys(APARTMENTS_DATA).map(Number).sort((a, b) => a - b);
+  populateSelectOptions(buildingSelect, buildings);
   clearAddressSelect(entranceSelect, true);
   clearAddressSelect(floorSelect, true);
   clearAddressSelect(apartmentSelect, true);
@@ -860,7 +891,10 @@ function showApartmentResult() {
   const e = entranceSelect.value;
   const f = floorSelect.value;
   const a = apartmentSelect.value;
-  const spec = APARTMENT_TEMPLATES[Number(a)] || APARTMENT_TEMPLATES[1];
+  const _bd = APARTMENTS_DATA[Number(b)];
+  const _ed = _bd && _bd[Number(e)];
+  const _fd = _ed && _ed[Number(f)];
+  const spec = (_fd && _fd[Number(a)]) || S.a;
 
   selectedApartmentData = {
     project: projectSelect.value,
@@ -897,8 +931,13 @@ buildingSelect.addEventListener("change", () => {
   buildingError.textContent = "";
 
   if (buildingSelect.value) {
-    const entranceNum = BUILDING_ENTRANCES[Number(buildingSelect.value)];
-    populateSelectOptions(entranceSelect, [entranceNum]);
+    const bData = APARTMENTS_DATA[Number(buildingSelect.value)];
+    if (bData) {
+      const entrances = Object.keys(bData).map(Number).sort((a, b) => a - b);
+      populateSelectOptions(entranceSelect, entrances);
+    } else {
+      clearAddressSelect(entranceSelect, true);
+    }
   } else {
     clearAddressSelect(entranceSelect, true);
   }
@@ -913,8 +952,14 @@ entranceSelect.addEventListener("change", () => {
   buildingError.textContent = "";
 
   if (entranceSelect.value) {
-    const floors = Array.from({ length: 12 }, (_, i) => i + 1);
-    populateSelectOptions(floorSelect, floors);
+    const bData = APARTMENTS_DATA[Number(buildingSelect.value)];
+    const eData = bData && bData[Number(entranceSelect.value)];
+    if (eData) {
+      const floors = Object.keys(eData).map(Number).sort((a, b) => a - b);
+      populateSelectOptions(floorSelect, floors);
+    } else {
+      clearAddressSelect(floorSelect, true);
+    }
   } else {
     clearAddressSelect(floorSelect, true);
   }
@@ -928,7 +973,15 @@ floorSelect.addEventListener("change", () => {
   buildingError.textContent = "";
 
   if (floorSelect.value) {
-    populateSelectOptions(apartmentSelect, [1, 2, 3, 4]);
+    const bData = APARTMENTS_DATA[Number(buildingSelect.value)];
+    const eData = bData && bData[Number(entranceSelect.value)];
+    const fData = eData && eData[Number(floorSelect.value)];
+    if (fData) {
+      const apts = Object.keys(fData).map(Number).sort((a, b) => a - b);
+      populateSelectOptions(apartmentSelect, apts);
+    } else {
+      clearAddressSelect(apartmentSelect, true);
+    }
   } else {
     clearAddressSelect(apartmentSelect, true);
   }
