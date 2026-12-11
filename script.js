@@ -66,6 +66,20 @@ const demoTimerValue = document.getElementById("demoTimerValue");
 
 let demoStopwatchInterval = null;
 let demoStopwatchStartMs = 0;
+let isDemoMode = true;
+
+const startBtn = document.getElementById("startBtn");
+const saleOverlay = document.getElementById("saleOverlay");
+const saleOverlayPre = document.getElementById("saleOverlayPre");
+const saleOverlayCountdown = document.getElementById("saleOverlayCountdown");
+const saleOverlayTimer = document.getElementById("saleOverlayTimer");
+const saleOverlayClock = document.getElementById("saleOverlayClock");
+const countdownRing = document.getElementById("countdownRing");
+const countdownNum = document.getElementById("countdownNum");
+const saleCard = document.getElementById("saleCard");
+const demoCard = document.getElementById("demoCard");
+const RING_CIRCUMFERENCE = 326.73;
+let saleTimerInterval = null;
 
 function formatStopwatch(ms) {
   const totalTenths = Math.floor(ms / 100);
@@ -81,19 +95,18 @@ function startDemoStopwatch() {
     clearInterval(demoStopwatchInterval);
   }
   demoStopwatchStartMs = performance.now();
-  if (demoTimerFooter) {
-    demoTimerFooter.classList.remove("is-hidden", "is-finished");
-  }
-  if (demoTimerLabel) {
-    demoTimerLabel.textContent = "Keçən vaxt:";
-  }
-  if (demoTimerValue) {
-    demoTimerValue.textContent = "00:00.0 san";
+
+  if (isDemoMode) {
+    if (demoTimerFooter) demoTimerFooter.classList.add("is-hidden");
+  } else {
+    if (demoTimerFooter) demoTimerFooter.classList.remove("is-hidden", "is-finished");
+    if (demoTimerLabel) demoTimerLabel.textContent = "Keçən vaxt:";
+    if (demoTimerValue) demoTimerValue.textContent = "00:00.0 san";
   }
 
   demoStopwatchInterval = setInterval(() => {
     const elapsed = performance.now() - demoStopwatchStartMs;
-    if (demoTimerValue) {
+    if (!isDemoMode && demoTimerValue) {
       demoTimerValue.textContent = formatStopwatch(elapsed);
     }
   }, 100);
@@ -104,14 +117,10 @@ function stopDemoStopwatch() {
   clearInterval(demoStopwatchInterval);
   demoStopwatchInterval = null;
   const elapsed = performance.now() - demoStopwatchStartMs;
-  if (demoTimerValue) {
-    demoTimerValue.textContent = formatStopwatch(elapsed);
-  }
-  if (demoTimerLabel) {
-    demoTimerLabel.textContent = "Nəticə (tamamlanma vaxtı):";
-  }
-  if (demoTimerFooter) {
-    demoTimerFooter.classList.add("is-finished");
+  if (!isDemoMode) {
+    if (demoTimerValue) demoTimerValue.textContent = formatStopwatch(elapsed);
+    if (demoTimerLabel) demoTimerLabel.textContent = "Nəticə (tamamlanma vaxtı):";
+    if (demoTimerFooter) demoTimerFooter.classList.add("is-finished");
   }
   return elapsed;
 }
@@ -126,6 +135,64 @@ function hideDemoStopwatch() {
     demoTimerFooter.classList.remove("is-finished");
   }
 }
+
+function enableSaleCard() {
+  if (!saleCard) return;
+  saleCard.classList.remove("dash-card--disabled");
+  saleCard.removeAttribute("aria-disabled");
+  saleCard.setAttribute("tabindex", "0");
+  saleCard.setAttribute("role", "button");
+}
+
+function formatOverlayClock(ms) {
+  const totalSec = Math.floor(ms / 1000);
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function showSaleTimer() {
+  if (saleOverlayCountdown) saleOverlayCountdown.classList.add("is-hidden");
+  if (saleOverlayPre) saleOverlayPre.classList.add("is-hidden");
+  if (saleOverlayTimer) saleOverlayTimer.classList.remove("is-hidden");
+  if (saleOverlay) saleOverlay.classList.add("sale-overlay--started");
+}
+
+function startCountdown() {
+  if (!saleOverlayPre || !saleOverlayCountdown || !countdownRing || !countdownNum) return;
+  saleOverlayPre.classList.add("is-hidden");
+  saleOverlayCountdown.classList.remove("is-hidden");
+
+  let remaining = 5;
+  countdownNum.textContent = remaining;
+  countdownRing.style.transition = "none";
+  countdownRing.style.strokeDashoffset = "0";
+  void countdownRing.offsetWidth;
+  countdownRing.style.transition = "stroke-dashoffset 1s linear";
+
+  const tick = () => {
+    remaining -= 1;
+    countdownRing.style.strokeDashoffset = String(RING_CIRCUMFERENCE * ((5 - remaining) / 5));
+    if (remaining > 0) {
+      countdownNum.textContent = remaining;
+    } else {
+      clearInterval(cdInterval);
+      enableSaleCard();
+      showSaleTimer();
+    }
+  };
+
+  const cdInterval = setInterval(tick, 1000);
+}
+
+if (startBtn) {
+  startBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    startCountdown();
+  });
+}
+
 const addressProjectTitle = document.getElementById("addressProjectTitle");
 const buildingError = document.getElementById("buildingError");
 const buildingSelect = document.getElementById("buildingSelect");
@@ -163,9 +230,29 @@ const keypadCloseBtn = document.getElementById("keypadCloseBtn");
 const keypadFieldsEl = document.getElementById("keypadFields");
 const keypadDigitsEl = document.getElementById("keypadDigits");
 const keypadLettersEl = document.getElementById("keypadLetters");
+const keypadLettersLabel = document.getElementById("keypadLettersLabel");
 const keypadBackspaceBtn = document.getElementById("keypadBackspaceBtn");
 const keypadClearBtn = document.getElementById("keypadClearBtn");
 const keypadSubmitBtn = document.getElementById("keypadSubmitBtn");
+
+const numpadCapModal = document.getElementById("numpadCaptchaModal");
+const numpadCapSubtitle = document.getElementById("numpadCapSubtitle");
+const numpadCapGrid = document.getElementById("numpadCapGrid");
+const numpadCapError = document.getElementById("numpadCapError");
+const numpadCapSubmitBtn = document.getElementById("numpadCapSubmitBtn");
+const numpadCapCloseBtn = document.getElementById("numpadCapCloseBtn");
+const numpadCapSlots = [0,1,2,3,4,5,6,7].map((i) => document.getElementById(`ncs${i}`));
+let activeNumpadCap = null;
+
+const birthCaptchaModal = document.getElementById("birthCaptchaModal");
+const birthCaptchaTitle = document.getElementById("birthCaptchaTitle");
+const birthCaptchaCloseBtn = document.getElementById("birthCaptchaCloseBtn");
+const birthCaptchaError = document.getElementById("birthCaptchaError");
+const birthCaptchaSubmitBtn = document.getElementById("birthCaptchaSubmitBtn");
+const bcDayEl = document.getElementById("bcDay");
+const bcMonthEl = document.getElementById("bcMonth");
+const bcYearEl = document.getElementById("bcYear");
+let activeBirthCaptcha = null;
 
 const AZ_MONTHS = [
   "yanvar",
@@ -210,13 +297,14 @@ function renderKeypadState() {
 
   const allowDigits = activeField && activeField.type === "digits";
   const allowLetters = activeField && activeField.type === "letters";
+  const allowMonths = activeField && activeField.type === "month-buttons";
 
   keypadDigitsEl.querySelectorAll(".keypad-key").forEach((btn) => {
     btn.disabled = !allowDigits;
   });
 
   keypadLettersEl.querySelectorAll(".keypad-key").forEach((btn) => {
-    btn.disabled = !allowLetters;
+    btn.disabled = !allowLetters && !allowMonths;
   });
 }
 
@@ -302,14 +390,40 @@ function openKeypadCaptcha(config) {
     keypadDigitsEl.appendChild(btn);
   });
 
-  shuffleArray(config.lettersPool).forEach((letter) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "keypad-key";
-    btn.textContent = letter;
-    btn.addEventListener("click", () => handleKeypadChar(letter, "letters"));
-    keypadLettersEl.appendChild(btn);
-  });
+  const hasMonthButtons = config.fields.some((f) => f.type === "month-buttons");
+
+  if (hasMonthButtons) {
+    if (keypadLettersLabel) keypadLettersLabel.textContent = "Aylar";
+    keypadLettersEl.classList.add("keypad-grid--months");
+    shuffleArray(AZ_MONTHS).forEach((month) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "keypad-key keypad-key--month";
+      btn.textContent = month;
+      btn.addEventListener("click", () => {
+        if (!activeKeypadSession) return;
+        const { fields, values, activeIndex } = activeKeypadSession;
+        const cur = fields[activeIndex];
+        if (!cur || cur.type !== "month-buttons") return;
+        values[cur.id] = month;
+        const nextIdx = findNextEditableIndex(fields, activeIndex, 1);
+        if (nextIdx !== -1) activeKeypadSession.activeIndex = nextIdx;
+        renderKeypadState();
+      });
+      keypadLettersEl.appendChild(btn);
+    });
+  } else {
+    if (keypadLettersLabel) keypadLettersLabel.textContent = "Hərflər";
+    keypadLettersEl.classList.remove("keypad-grid--months");
+    shuffleArray(config.lettersPool).forEach((letter) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "keypad-key";
+      btn.textContent = letter;
+      btn.addEventListener("click", () => handleKeypadChar(letter, "letters"));
+      keypadLettersEl.appendChild(btn);
+    });
+  }
 
   activeKeypadSession = {
     fields: config.fields,
@@ -333,7 +447,7 @@ keypadBackspaceBtn.addEventListener("click", () => {
   const currentField = fields[activeIndex];
 
   if (!currentField.locked && values[currentField.id].length > 0) {
-    values[currentField.id] = values[currentField.id].slice(0, -1);
+    values[currentField.id] = currentField.type === "month-buttons" ? "" : values[currentField.id].slice(0, -1);
   } else {
     const prevIdx = findNextEditableIndex(fields, activeIndex, -1);
     if (prevIdx !== -1) {
@@ -395,7 +509,7 @@ function isCaptchaEnabled() {
 
 function getCaptchaMode() {
   const checked = document.querySelector('input[name="captchaMode"]:checked');
-  return checked ? checked.value : "today";
+  return checked ? checked.value : "game";
 }
 
 function getSelectedBirthDate() {
@@ -472,7 +586,7 @@ function clearCaptchaSettingsError() {
 function syncCaptchaSettingsUI() {
   const enabled = isCaptchaEnabled();
   const mode = getCaptchaMode();
-  const needsBirthDate = mode === "birth" || mode === "random";
+  const needsBirthDate = mode === "birth" || mode === "random" || mode === "numpad";
 
   if (captchaModeRow) {
     captchaModeRow.classList.toggle("is-disabled", !enabled);
@@ -489,7 +603,7 @@ if (captchaToggle) {
   const saved = localStorage.getItem(CAPTCHA_STORAGE_KEY);
   captchaToggle.checked = saved === null ? true : saved === "true";
 
-  const savedMode = localStorage.getItem(CAPTCHA_MODE_KEY) || "today";
+  const savedMode = localStorage.getItem(CAPTCHA_MODE_KEY) || "game";
   captchaModeRadios.forEach((radio) => {
     radio.checked = radio.value === savedMode;
   });
@@ -542,10 +656,11 @@ function getExpectedCaptchaDate() {
 
   if (mode === "game") {
     return {
-      title: "Oyun tarixini (16 Dekabr 2026) aşağıdakı düymələr vasitəsilə daxil edin",
+      title: "Oyun tarixini aşağıdakı düymələr vasitəsilə daxil edin",
       expectedDay: "16",
       expectedMonth: AZ_MONTHS[11],
       expectedYear: "2026",
+      isBirthMode: false,
     };
   }
 
@@ -553,20 +668,227 @@ function getExpectedCaptchaDate() {
   if (mode === "birth" && birthDate) {
     const [year, month, day] = birthDate.split("-");
     return {
-      title: "Doğum tarixinizi aşağıdakı düymələr vasitəsilə daxil edin",
+      title: "Doğum tarixinizi seçin",
       expectedDay: day,
       expectedMonth: AZ_MONTHS[Number(month) - 1],
       expectedYear: year,
+      isBirthMode: true,
     };
   }
 
-  const now = new Date();
   return {
-    title: "Bugünkü tarixi aşağıdakı düymələr vasitəsilə daxil edin",
-    expectedDay: String(now.getDate()).padStart(2, "0"),
-    expectedMonth: AZ_MONTHS[now.getMonth()],
-    expectedYear: String(now.getFullYear()),
+    title: "Oyun tarixini aşağıdakı düymələr vasitəsilə daxil edin",
+    expectedDay: "16",
+    expectedMonth: AZ_MONTHS[11],
+    expectedYear: "2026",
+    isBirthMode: false,
   };
+}
+
+function numpadCapBuildGrid(pressHandler) {
+  const digits = shuffleArray([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  numpadCapGrid.innerHTML = "";
+  digits.forEach((d) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "numpad-cap__key";
+    btn.textContent = d;
+    btn.addEventListener("click", () => pressHandler(String(d)));
+    numpadCapGrid.appendChild(btn);
+  });
+  const delBtn = document.createElement("button");
+  delBtn.type = "button";
+  delBtn.className = "numpad-cap__key numpad-cap__key--del";
+  delBtn.innerHTML = "&#8592;";
+  delBtn.addEventListener("click", numpadCapDelete);
+  numpadCapGrid.appendChild(delBtn);
+
+  const clrBtn = document.createElement("button");
+  clrBtn.type = "button";
+  clrBtn.className = "numpad-cap__key numpad-cap__key--clr";
+  clrBtn.innerHTML = "&#10005;";
+  clrBtn.addEventListener("click", numpadCapClear);
+  numpadCapGrid.appendChild(clrBtn);
+}
+
+function numpadCapResetSlots() {
+  numpadCapSlots.forEach((s, i) => {
+    s.textContent = "_";
+    s.classList.remove("is-filled", "is-active");
+  });
+  numpadCapSlots[0].classList.add("is-active");
+}
+
+function numpadCapPress(digit) {
+  if (!activeNumpadCap) return;
+  const { filled } = activeNumpadCap;
+  if (filled.length >= 8) return;
+  filled.push(digit);
+  const idx = filled.length - 1;
+  numpadCapSlots[idx].textContent = digit;
+  numpadCapSlots[idx].classList.remove("is-active");
+  numpadCapSlots[idx].classList.add("is-filled");
+  if (idx + 1 < numpadCapSlots.length) numpadCapSlots[idx + 1].classList.add("is-active");
+}
+
+function numpadCapDelete() {
+  if (!activeNumpadCap || activeNumpadCap.filled.length === 0) return;
+  const { filled } = activeNumpadCap;
+  const idx = filled.length - 1;
+  if (idx + 1 < numpadCapSlots.length) numpadCapSlots[idx + 1].classList.remove("is-active");
+  numpadCapSlots[idx].textContent = "_";
+  numpadCapSlots[idx].classList.remove("is-filled");
+  numpadCapSlots[idx].classList.add("is-active");
+  filled.pop();
+}
+
+function numpadCapClear() {
+  if (!activeNumpadCap) return;
+  activeNumpadCap.filled.length = 0;
+  numpadCapResetSlots();
+}
+
+function closeNumpadCaptcha() {
+  if (numpadCapModal) numpadCapModal.classList.add("is-hidden");
+  activeNumpadCap = null;
+}
+
+function openNumpadCaptcha({ errorEl, onSuccess }) {
+  const bd = getSelectedBirthDate();
+  const askBirth = bd && Math.random() < 0.5;
+
+  let expectedStr, subtitle;
+  if (askBirth) {
+    const [y, m, d] = bd.split("-");
+    expectedStr = d + m + y;
+    subtitle = "Zəhmət olmasa, doğum tarixinizi daxil edin (GG.AA.İİİİ)";
+  } else {
+    expectedStr = "16122026";
+    subtitle = "Zəhmət olmasa, oyun tarixini daxil edin (16.12.2026)";
+  }
+
+  if (numpadCapSubtitle) numpadCapSubtitle.textContent = subtitle;
+  if (numpadCapError) {
+    numpadCapError.textContent = "";
+    numpadCapError.classList.add("is-hidden");
+  }
+
+  numpadCapResetSlots();
+  numpadCapBuildGrid(numpadCapPress);
+
+  activeNumpadCap = { expected: expectedStr, filled: [], errorEl, onSuccess };
+  if (numpadCapModal) numpadCapModal.classList.remove("is-hidden");
+}
+
+if (numpadCapCloseBtn) numpadCapCloseBtn.addEventListener("click", closeNumpadCaptcha);
+
+if (numpadCapSubmitBtn) {
+  numpadCapSubmitBtn.addEventListener("click", () => {
+    if (!activeNumpadCap) return;
+    const { filled, expected, errorEl, onSuccess } = activeNumpadCap;
+    if (filled.length < 8) {
+      numpadCapError.textContent = "Tarixi tam daxil edin (8 rəqəm).";
+      numpadCapError.classList.remove("is-hidden");
+      return;
+    }
+    if (filled.join("") === expected) {
+      numpadCapError.textContent = "";
+      numpadCapError.classList.add("is-hidden");
+      errorEl.classList.add("is-hidden");
+      errorEl.textContent = "";
+      closeNumpadCaptcha();
+      onSuccess();
+    } else {
+      numpadCapError.textContent = "Daxil edilən tarix yanlışdır. Yenidən cəhd edin.";
+      numpadCapError.classList.remove("is-hidden");
+      activeNumpadCap.filled.length = 0;
+      numpadCapResetSlots();
+      numpadCapBuildGrid(numpadCapPress);
+    }
+  });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (numpadCapModal && !numpadCapModal.classList.contains("is-hidden")) {
+    e.preventDefault();
+  }
+}, true);
+
+function closeBirthCaptchaModal() {
+  if (birthCaptchaModal) birthCaptchaModal.classList.add("is-hidden");
+  activeBirthCaptcha = null;
+}
+
+function openBirthSelectCaptcha({ title, expectedDay, expectedMonth, expectedYear, errorEl, onSuccess }) {
+  if (birthCaptchaTitle) birthCaptchaTitle.textContent = title;
+  if (birthCaptchaError) {
+    birthCaptchaError.textContent = "";
+    birthCaptchaError.classList.add("is-hidden");
+  }
+
+  if (bcDayEl) {
+    bcDayEl.innerHTML = '<option value="" selected disabled hidden>Gün</option>';
+    for (let d = 1; d <= 31; d += 1) {
+      const val = String(d).padStart(2, "0");
+      const opt = document.createElement("option");
+      opt.value = val;
+      opt.textContent = val;
+      bcDayEl.appendChild(opt);
+    }
+  }
+
+  if (bcMonthEl) {
+    bcMonthEl.innerHTML = '<option value="" selected disabled hidden>Ay</option>';
+    AZ_MONTHS.forEach((m) => {
+      const opt = document.createElement("option");
+      opt.value = m;
+      opt.textContent = m.charAt(0).toUpperCase() + m.slice(1);
+      bcMonthEl.appendChild(opt);
+    });
+  }
+
+  if (bcYearEl) {
+    bcYearEl.innerHTML = '<option value="" selected disabled hidden>İl</option>';
+    const curYear = new Date().getFullYear();
+    for (let y = curYear; y >= 1940; y -= 1) {
+      const opt = document.createElement("option");
+      opt.value = String(y);
+      opt.textContent = String(y);
+      bcYearEl.appendChild(opt);
+    }
+  }
+
+  activeBirthCaptcha = { expectedDay, expectedMonth, expectedYear, errorEl, onSuccess };
+  if (birthCaptchaModal) birthCaptchaModal.classList.remove("is-hidden");
+}
+
+if (birthCaptchaCloseBtn) {
+  birthCaptchaCloseBtn.addEventListener("click", closeBirthCaptchaModal);
+}
+
+if (birthCaptchaSubmitBtn) {
+  birthCaptchaSubmitBtn.addEventListener("click", () => {
+    if (!activeBirthCaptcha) return;
+    const { expectedDay, expectedMonth, expectedYear, errorEl, onSuccess } = activeBirthCaptcha;
+    const selDay = bcDayEl ? bcDayEl.value : "";
+    const selMonth = bcMonthEl ? bcMonthEl.value : "";
+    const selYear = bcYearEl ? bcYearEl.value : "";
+    if (selDay === expectedDay && selMonth === expectedMonth && selYear === expectedYear) {
+      if (birthCaptchaError) {
+        birthCaptchaError.textContent = "";
+        birthCaptchaError.classList.add("is-hidden");
+      }
+      errorEl.classList.add("is-hidden");
+      errorEl.textContent = "";
+      closeBirthCaptchaModal();
+      onSuccess();
+    } else {
+      if (birthCaptchaError) {
+        birthCaptchaError.textContent = "Daxil edilən tarix yanlışdır. Zəhmət olmasa yenidən cəhd edin.";
+        birthCaptchaError.classList.remove("is-hidden");
+      }
+    }
+  });
 }
 
 function openDateCaptcha({ lockDay = false, lockMonth = false, errorEl, onSuccess }) {
@@ -577,7 +899,40 @@ function openDateCaptcha({ lockDay = false, lockMonth = false, errorEl, onSucces
     return;
   }
 
-  const { title, expectedDay, expectedMonth, expectedYear } = getExpectedCaptchaDate();
+  const mode = getCaptchaMode();
+
+  if (mode === "numpad") {
+    openNumpadCaptcha({ errorEl, onSuccess });
+    return;
+  }
+
+  const { title, expectedDay, expectedMonth, expectedYear, isBirthMode } = getExpectedCaptchaDate();
+
+  if (isBirthMode) {
+    openKeypadCaptcha({
+      title,
+      fields: [
+        { id: "day", label: "Gün", type: "digits", maxLength: 2 },
+        { id: "month", label: "Ay", type: "month-buttons", maxLength: expectedMonth.length },
+        { id: "year", label: "İl", type: "digits", maxLength: 4 },
+      ],
+      lettersPool: [],
+      validate: (values) =>
+        values.day === expectedDay &&
+        values.month === expectedMonth &&
+        values.year === expectedYear,
+      onSuccess: () => {
+        errorEl.classList.add("is-hidden");
+        errorEl.textContent = "";
+        onSuccess();
+      },
+      onError: () => {
+        errorEl.textContent = "Daxil edilən tarix yanlışdır. Zəhmət olmasa yenidən cəhd edin.";
+        errorEl.classList.remove("is-hidden");
+      },
+    });
+    return;
+  }
 
   openKeypadCaptcha({
     title,
@@ -856,7 +1211,7 @@ function openApartmentDetail() {
   const elapsedMs = stopDemoStopwatch();
   const { project, building, entrance, floor, apartment, spec } = selectedApartmentData;
 
-  if (elapsedMs > 0) {
+  if (elapsedMs > 0 && !isDemoMode) {
     submitLeaderboardScore(project);
   }
 
@@ -1156,10 +1511,10 @@ function openDemoWizard() {
   }
 
   const mode = getCaptchaMode();
-  if (isCaptchaEnabled() && (mode === "birth" || mode === "random") && !getSelectedBirthDate()) {
+  if (isCaptchaEnabled() && (mode === "birth" || mode === "random" || mode === "numpad") && !getSelectedBirthDate()) {
     if (captchaSettingsError) {
       captchaSettingsError.textContent =
-        "Doğum tarixi və ya Random seçildiyi üçün əvvəlcə doğum tarixinizi (Gün, Ay, İl) tam daxil edin.";
+        "Doğum tarixi, Numpad və ya Random seçildiyi üçün əvvəlcə doğum tarixinizi (Gün, Ay, İl) tam daxil edin.";
       captchaSettingsError.classList.remove("is-hidden");
     }
     if (birthDateSelects) {
@@ -1180,12 +1535,35 @@ function openDemoWizard() {
   startDemoStopwatch();
 }
 
+function resetStartArea() {
+  if (saleTimerInterval) {
+    clearInterval(saleTimerInterval);
+    saleTimerInterval = null;
+  }
+  if (saleCard) {
+    saleCard.classList.add("dash-card--disabled");
+    saleCard.setAttribute("aria-disabled", "true");
+    saleCard.setAttribute("tabindex", "-1");
+    saleCard.removeAttribute("role");
+  }
+  if (saleOverlay) saleOverlay.classList.remove("sale-overlay--started");
+  if (saleOverlayPre) saleOverlayPre.classList.remove("is-hidden");
+  if (saleOverlayCountdown) saleOverlayCountdown.classList.add("is-hidden");
+  if (saleOverlayTimer) saleOverlayTimer.classList.add("is-hidden");
+  if (countdownRing) {
+    countdownRing.style.transition = "none";
+    countdownRing.style.strokeDashoffset = "0";
+  }
+  if (countdownNum) countdownNum.textContent = "5";
+}
+
 function closeDemoWizard() {
   stopLockCountdown();
   hideDemoStopwatch();
   resetDemoWizardSelections();
   demoView.classList.add("is-hidden");
   dashboardView.classList.remove("is-hidden");
+  resetStartArea();
   loadLeaderboard();
 }
 
@@ -1285,12 +1663,13 @@ detailPlanBtn.addEventListener("click", () => {
 });
 
 document.querySelectorAll(".dash-card").forEach((card) => {
-  if (card.classList.contains("dash-card--disabled")) {
-    return;
-  }
-
   const handleOpen = () => {
+    if (card.classList.contains("dash-card--disabled")) return;
     if (card.dataset.title === "Demo satış") {
+      isDemoMode = true;
+      openDemoWizard();
+    } else if (card.dataset.title === "Satış tarixi") {
+      isDemoMode = false;
       openDemoWizard();
     }
   };
@@ -1363,7 +1742,31 @@ const logoutBtn = document.getElementById("logoutBtn");
 const leaderboardBody = document.getElementById("leaderboardBody");
 const leaderboardRefreshBtn = document.getElementById("leaderboardRefreshBtn");
 
-let currentUser = null;
+const SESSION_KEY = "tidaSession";
+const SESSION_TTL = 10 * 60 * 1000;
+
+function saveSession(user) {
+  localStorage.setItem(SESSION_KEY, JSON.stringify({ user, ts: Date.now() }));
+}
+
+function loadSession() {
+  try {
+    const raw = localStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const { user, ts } = JSON.parse(raw);
+    if (Date.now() - ts > SESSION_TTL) {
+      localStorage.removeItem(SESSION_KEY);
+      return null;
+    }
+    return user;
+  } catch { return null; }
+}
+
+function clearSession() {
+  localStorage.removeItem(SESSION_KEY);
+}
+
+let currentUser = loadSession();
 let authMode = "login";
 
 function setAuthError(message) {
@@ -1428,14 +1831,15 @@ function getCurrentCaptchaLabel() {
   if (!isCaptchaEnabled()) return "Captcha-sız";
   const mode = getCaptchaMode();
   if (mode === "birth") return "Doğum tarixi";
-  if (mode === "game") return "Oyun tarixi";
+  if (mode === "numpad") return "Numpad";
   if (mode === "random") return "Random";
-  return "Günün tarixi";
+  return "Oyun tarixi";
 }
 
 function getCaptchaBadgeClass(label) {
   if (label === "Doğum tarixi") return "leaderboard-captcha-badge leaderboard-captcha-badge--birth";
   if (label === "Oyun tarixi") return "leaderboard-captcha-badge leaderboard-captcha-badge--game";
+  if (label === "Numpad") return "leaderboard-captcha-badge leaderboard-captcha-badge--numpad";
   if (label === "Random") return "leaderboard-captcha-badge leaderboard-captcha-badge--random";
   if (label === "Captcha-sız") return "leaderboard-captcha-badge leaderboard-captcha-badge--none";
   return "leaderboard-captcha-badge";
@@ -1635,6 +2039,7 @@ if (authForm) {
     }
 
     currentUser = data.user;
+    saveSession(data.user);
     authPasswordInput.value = "";
     updateHeaderUserUI();
     closeAuthModal();
@@ -1645,6 +2050,7 @@ if (authForm) {
 if (logoutBtn) {
   logoutBtn.addEventListener("click", () => {
     currentUser = null;
+    clearSession();
     closeDemoWizard();
     updateHeaderUserUI();
     setAuthMode("login");
@@ -1659,7 +2065,7 @@ if (leaderboardRefreshBtn) {
 }
 
 updateHeaderUserUI();
-openAuthModal();
+if (!currentUser) openAuthModal();
 loadLeaderboard();
 
 /* =========================================================

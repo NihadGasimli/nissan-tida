@@ -72,11 +72,11 @@
         <!-- 6 Action / Status Cards -->
         <div class="cards-grid">
           <!-- Card 1: Satış tarixi -->
-          <article class="dash-card dash-card--green dash-card--disabled" data-title="Satış tarixi" aria-disabled="true" tabindex="-1">
+          <article class="dash-card dash-card--green dash-card--disabled" data-title="Satış tarixi" id="saleCard" aria-disabled="true" tabindex="-1">
             <div class="dash-card__header">
               <h2 class="dash-card__title">Satış tarixi</h2>
               <span class="dash-card__icon dash-card__icon--plain" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="#0d8549">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="#15a35e">
                   <path d="M12 3.2 2.5 10.7a.75.75 0 0 0 .47 1.33H5v7.72c0 .41.34.75.75.75h4.25v-5.5h4v5.5h4.25c.41 0 .75-.34.75-.75V12.03h2.03a.75.75 0 0 0 .47-1.33L12 3.2Z"/>
                 </svg>
               </span>
@@ -84,6 +84,31 @@
             <p class="dash-card__desc">
               Güzəştli mənzillərin satışı 16.12.2026-cı il saat 11:00-dan etibarən 16.12.2026-cı il saat 13:00-dək davam edəcəkdir.
             </p>
+            <!-- Start Overlay -->
+            <div class="sale-overlay" id="saleOverlay">
+              <div class="sale-overlay__pre" id="saleOverlayPre">
+                <p class="sale-overlay__label">Məşqdən əvvəl geri sayıma başlayın</p>
+                <button type="button" class="start-btn" id="startBtn">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" stroke="none" aria-hidden="true">
+                    <polygon points="6,3 20,12 6,21"/>
+                  </svg>
+                  <span>Başla</span>
+                </button>
+              </div>
+              <div class="sale-overlay__countdown is-hidden" id="saleOverlayCountdown">
+                <p class="sale-overlay__label">Satışın başlamasına qalan vaxt</p>
+                <div class="countdown-wrap">
+                  <svg class="countdown-svg" viewBox="0 0 120 120" width="72" height="72">
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="6"/>
+                    <circle class="countdown-ring" id="countdownRing" cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                  </svg>
+                  <span class="countdown-num" id="countdownNum">5</span>
+                </div>
+              </div>
+              <div class="sale-overlay__timer is-hidden" id="saleOverlayTimer">
+                <p class="sale-overlay__started-label">Satış başladı</p>
+              </div>
+            </div>
           </article>
 
           <!-- Card 2: Bildirişlər -->
@@ -142,7 +167,7 @@
           </article>
 
           <!-- Card 5: Demo satış -->
-          <article class="dash-card dash-card--yellow" data-title="Demo satış" tabindex="0" role="button">
+          <article class="dash-card dash-card--yellow" data-title="Demo satış" id="demoCard" tabindex="0" role="button">
             <div class="dash-card__header">
               <h2 class="dash-card__title">Demo satış</h2>
               <span class="dash-card__icon dash-card__icon--boxed-yellow" aria-hidden="true">
@@ -190,16 +215,16 @@
             <span class="captcha-mode-row__label">Captcha növü:</span>
             <div class="captcha-mode-options" role="radiogroup" aria-label="Captcha növü">
               <label class="captcha-radio">
-                <input type="radio" name="captchaMode" value="today" checked />
-                <span>Günün tarixi</span>
-              </label>
-              <label class="captcha-radio">
-                <input type="radio" name="captchaMode" value="game" />
+                <input type="radio" name="captchaMode" value="game" checked />
                 <span>Oyun tarixi</span>
               </label>
               <label class="captcha-radio">
                 <input type="radio" name="captchaMode" value="birth" />
                 <span>Doğum tarixi</span>
+              </label>
+              <label class="captcha-radio">
+                <input type="radio" name="captchaMode" value="numpad" />
+                <span>Numpad</span>
               </label>
               <label class="captcha-radio">
                 <input type="radio" name="captchaMode" value="random" />
@@ -617,7 +642,7 @@
           <div class="address-results">
             <div class="address-empty" id="addressEmptyState">
               <div class="address-empty__box">
-                <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#229a73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#2eb88a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="11" cy="11" r="7" fill="#e6f6ef" />
                   <line x1="20" y1="20" x2="16.2" y2="16.2" stroke="#1f2937" />
                 </svg>
@@ -877,7 +902,7 @@
           <div class="keypad-col">
             <div class="keypad-col__label">
               <span aria-hidden="true">&#9638;</span>
-              <span>Hərflər</span>
+              <span id="keypadLettersLabel">Hərflər</span>
             </div>
             <div class="keypad-grid keypad-grid--letters" id="keypadLetters"></div>
           </div>
@@ -959,6 +984,71 @@
 
         <button type="submit" class="auth-submit-btn" id="authSubmitBtn">Daxil ol</button>
       </form>
+    </div>
+  </div>
+
+  <!-- Numpad Captcha Modal -->
+  <div class="modal-backdrop is-hidden" id="numpadCaptchaModal" role="dialog" aria-modal="true" aria-labelledby="numpadCapTitle">
+    <div class="numpad-cap">
+      <div class="numpad-cap__top">
+        <div class="numpad-cap__header">
+          <div>
+            <p class="numpad-cap__title" id="numpadCapTitle">Təhlükəsizlik yoxlaması</p>
+            <p class="numpad-cap__subtitle" id="numpadCapSubtitle">Zəhmət olmasa, tarixi daxil edin</p>
+          </div>
+          <button type="button" class="keypad-modal__close" id="numpadCapCloseBtn" aria-label="Bağla">&times;</button>
+        </div>
+        <div class="numpad-cap__display" aria-label="Daxil edilən tarix" id="numpadCapDisplay">
+          <div class="numpad-cap__group">
+            <span class="numpad-cap__slot" id="ncs0">_</span>
+            <span class="numpad-cap__slot" id="ncs1">_</span>
+          </div>
+          <span class="numpad-cap__sep">.</span>
+          <div class="numpad-cap__group">
+            <span class="numpad-cap__slot" id="ncs2">_</span>
+            <span class="numpad-cap__slot" id="ncs3">_</span>
+          </div>
+          <span class="numpad-cap__sep">.</span>
+          <div class="numpad-cap__group">
+            <span class="numpad-cap__slot" id="ncs4">_</span>
+            <span class="numpad-cap__slot" id="ncs5">_</span>
+            <span class="numpad-cap__slot" id="ncs6">_</span>
+            <span class="numpad-cap__slot" id="ncs7">_</span>
+          </div>
+        </div>
+        <p class="numpad-cap__error is-hidden" id="numpadCapError" role="alert"></p>
+      </div>
+      <div class="numpad-cap__body">
+        <div class="numpad-cap__grid" id="numpadCapGrid"></div>
+        <button type="button" class="numpad-cap__submit" id="numpadCapSubmitBtn">Təsdiqlə</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Birth Date Captcha Modal -->
+  <div class="modal-backdrop is-hidden" id="birthCaptchaModal" role="dialog" aria-modal="true" aria-labelledby="birthCaptchaTitle">
+    <div class="keypad-modal" style="max-width:340px">
+      <div class="keypad-modal__top">
+        <div class="keypad-modal__header">
+          <h3 class="keypad-modal__title" id="birthCaptchaTitle">Doğum tarixinizi seçin</h3>
+          <button type="button" class="keypad-modal__close" id="birthCaptchaCloseBtn" aria-label="Bağla">&times;</button>
+        </div>
+        <div class="birth-date-selects" id="birthCaptchaSelects" style="margin-top:16px">
+          <select id="bcDay" class="birth-date-select" aria-label="Doğum günü">
+            <option value="" selected disabled hidden>Gün</option>
+          </select>
+          <select id="bcMonth" class="birth-date-select birth-date-select--month" aria-label="Doğum ayı">
+            <option value="" selected disabled hidden>Ay</option>
+          </select>
+          <select id="bcYear" class="birth-date-select birth-date-select--year" aria-label="Doğum ili">
+            <option value="" selected disabled hidden>İl</option>
+          </select>
+        </div>
+        <p class="captcha-settings-error is-hidden" id="birthCaptchaError" role="alert" style="margin-top:8px"></p>
+      </div>
+      <div class="keypad-modal__body" style="padding:12px 20px 20px">
+        <button type="button" class="keypad-submit-btn" id="birthCaptchaSubmitBtn">Təsdiqlə</button>
+      </div>
     </div>
   </div>
 
