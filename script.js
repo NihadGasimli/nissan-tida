@@ -1813,6 +1813,18 @@ function openAuthModal() {
   setTimeout(() => authUsernameInput.focus(), 50);
 }
 
+async function recordLoginIP(userId, username) {
+  try {
+    const res = await fetch("https://api.ipify.org?format=json");
+    const { ip } = await res.json();
+    await window.supabaseClient.rpc("log_user_login", {
+      p_user_id: userId,
+      p_username: username,
+      p_ip: ip,
+    });
+  } catch (_) {}
+}
+
 function closeAuthModal() {
   authModal.classList.add("is-hidden");
 }
@@ -2044,6 +2056,7 @@ if (authForm) {
     updateHeaderUserUI();
     closeAuthModal();
     loadLeaderboard();
+    recordLoginIP(data.user.id, data.user.username);
   });
 }
 
