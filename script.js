@@ -1020,8 +1020,17 @@ function openDateCaptchaForMethod() {
   });
 }
 
-// === Şirvan YK – 201 mənzil siyahısı ===
+// === Apartment types ===
 const S = {
+  // Binəqədi YK
+  a: { rooms: 3, outerArea: "88.9 m²", area: "75.2 m²", price: "101,520 AZN", breakdown: [{ name: "Xarici perimetr üzrə sahə", area: "88.9 m²" }, { name: "DƏDRX üzrə çıxarış sahəsi", area: "75.2 m²" }] },
+  b: { rooms: 3, outerArea: "91.2 m²", area: "76.7 m²", price: "103,545 AZN", breakdown: [{ name: "Xarici perimetr üzrə sahə", area: "91.2 m²" }, { name: "DƏDRX üzrə çıxarış sahəsi", area: "76.7 m²" }] },
+  c: { rooms: 3, outerArea: "87.7 m²", area: "73.4 m²", price: "99,090 AZN", breakdown: [{ name: "Xarici perimetr üzrə sahə", area: "87.7 m²" }, { name: "DƏDRX üzrə çıxarış sahəsi", area: "73.4 m²" }] },
+  d: { rooms: 4, outerArea: "119.5 m²", area: "99 m²", price: "133,650 AZN", breakdown: [{ name: "Xarici perimetr üzrə sahə", area: "119.5 m²" }, { name: "DƏDRX üzrə çıxarış sahəsi", area: "99 m²" }] },
+  e: { rooms: 3, outerArea: "85.2 m²", area: "72.9 m²", price: "98,415 AZN", breakdown: [{ name: "Xarici perimetr üzrə sahə", area: "85.2 m²" }, { name: "DƏDRX üzrə çıxarış sahəsi", area: "72.9 m²" }] },
+  f: { rooms: 5, outerArea: "184.2 m²", area: "156.5 m²", price: "211,275 AZN", breakdown: [{ name: "Xarici perimetr üzrə sahə", area: "184.2 m²" }, { name: "DƏDRX üzrə çıxarış sahəsi", area: "156.5 m²" }] },
+  g: { rooms: 3, outerArea: "88.5 m²", area: "74 m²", price: "99,900 AZN", breakdown: [{ name: "Xarici perimetr üzrə sahə", area: "88.5 m²" }, { name: "DƏDRX üzrə çıxarış sahəsi", area: "74 m²" }] },
+  // Şirvan YK
   p: { rooms: 2, outerArea: "71.20 m²", area: "57.70 m²", price: "54,815 AZN", breakdown: [{ name: "Xarici perimetr üzrə sahə", area: "71.20 m²" }, { name: "DƏDRX üzrə çıxarış sahəsi", area: "57.70 m²" }] },
   q: { rooms: 3, outerArea: "88.10 m²", area: "72.80 m²", price: "69,160 AZN", breakdown: [{ name: "Xarici perimetr üzrə sahə", area: "88.10 m²" }, { name: "DƏDRX üzrə çıxarış sahəsi", area: "72.80 m²" }] },
   r: { rooms: 3, outerArea: "91.50 m²", area: "75.20 m²", price: "71,440 AZN", breakdown: [{ name: "Xarici perimetr üzrə sahə", area: "91.50 m²" }, { name: "DƏDRX üzrə çıxarış sahəsi", area: "75.20 m²" }] },
@@ -1036,7 +1045,99 @@ function _fl(start, end, apts) {
   return r;
 }
 
-const APARTMENTS_DATA = {
+const BINEQEDI_DATA = {
+  1: {
+    3: _fl(2, 9, { 1: S.f, 2: S.g }),
+    5: _fl(2, 9, { 1: S.g, 2: S.f }),
+  },
+  2: {
+    7: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
+  },
+  5: {
+    17: {
+      6: { 2: S.b, 3: S.b }, 7: { 2: S.b, 3: S.b }, 8: { 2: S.b, 3: S.b },
+      11: { 2: S.b, 3: S.b, 4: S.a },
+      12: { 1: S.a, 2: S.b, 3: S.b, 4: S.a },
+    },
+  },
+  8: {
+    612: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
+  },
+  9: {
+    600: { 1: { 1: S.e, 3: S.d }, 9: { 1: S.e, 3: S.d } },
+    602: { 1: { 1: S.d, 3: S.e }, 9: { 1: S.d, 3: S.e } },
+  },
+  12: {
+    12: _fl(1, 9, { 1: S.e, 3: S.d }),
+    14: _fl(1, 9, { 1: S.d, 3: S.e }),
+  },
+  13: {
+    11: _fl(1, 9, { 1: S.d, 3: S.e }),
+    13: _fl(1, 9, { 1: S.e, 3: S.d }),
+  },
+  14: {
+    7: { 1: { 1: S.a, 2: S.b }, 2: { 1: S.a, 2: S.b, 3: S.b, 4: S.c }, ..._fl(3, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }) },
+  },
+  15: {
+    9: { 2: { 1: S.c, 2: S.b, 3: S.b, 4: S.c }, ..._fl(3, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }) },
+  },
+  16: {
+    10: { 1: { 1: S.b, 2: S.a }, 2: { 1: S.c, 2: S.b, 3: S.b, 4: S.a }, ..._fl(3, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }) },
+  },
+  17: {
+    21: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
+  },
+  18: {
+    23: _fl(1, 9, { 1: S.d, 3: S.e }),
+    25: _fl(1, 9, { 1: S.e, 3: S.d }),
+  },
+  19: {
+    27: _fl(1, 9, { 1: S.d, 3: S.e }),
+    29: _fl(1, 9, { 1: S.e, 3: S.d }),
+  },
+  20: {
+    31: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
+  },
+  21: {
+    33: _fl(1, 9, { 1: S.d, 3: S.e }),
+    35: _fl(1, 9, { 1: S.e, 3: S.d }),
+  },
+  22: {
+    37: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
+  },
+  23: {
+    30: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
+  },
+  24: {
+    22: _fl(1, 9, { 1: S.d, 3: S.e }),
+    24: _fl(1, 9, { 1: S.e, 3: S.d }),
+  },
+  25: {
+    26: {
+      1: { 3: S.e }, 2: { 3: S.e }, 3: { 3: S.e },
+      4: { 1: S.d, 3: S.e }, 5: { 1: S.d, 3: S.e }, 6: { 1: S.d, 3: S.e },
+      7: { 3: S.e }, 8: { 3: S.e }, 9: { 3: S.e },
+    },
+    28: {
+      1: { 1: S.e }, 2: { 1: S.e }, 3: { 1: S.e },
+      4: { 1: S.e, 3: S.d }, 5: { 1: S.e, 3: S.d }, 6: { 1: S.e, 3: S.d },
+      7: { 1: S.e, 3: S.d }, 8: { 1: S.e, 3: S.d }, 9: { 1: S.e, 3: S.d },
+    },
+  },
+  26: {
+    32: { ..._fl(1, 6, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }), 7: { 1: S.a, 2: S.b, 4: S.a }, ..._fl(8, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }) },
+  },
+  27: {
+    14: _fl(1, 9, { 1: S.d, 3: S.e }),
+    16: _fl(1, 9, { 1: S.e, 3: S.d }),
+  },
+  28: {
+    18: _fl(1, 9, { 1: S.d, 3: S.e }),
+    20: _fl(1, 9, { 1: S.e, 3: S.d }),
+  },
+};
+
+const SIRVAN_DATA = {
   5: {
     31: { 2: { 1: S.t }, 3: { 1: S.t }, 4: { 1: S.t }, 5: { 1: S.t } },
     33: { 1: { 1: S.q, 3: S.t }, 6: { 3: S.t }, 7: { 3: S.t } },
@@ -1181,6 +1282,12 @@ const APARTMENTS_DATA = {
   },
 };
 
+function getActiveApartmentsData() {
+  const proj = projectSelect ? projectSelect.value : "";
+  if (proj === "Binəqədi Yaşayış Kompleksi") return BINEQEDI_DATA;
+  return SIRVAN_DATA;
+}
+
 let selectedApartmentData = null;
 
 function clearAddressSelect(selectEl, disable = true) {
@@ -1199,7 +1306,7 @@ function populateSelectOptions(selectEl, values) {
 }
 
 function populateAddressSelects() {
-  const buildings = Object.keys(APARTMENTS_DATA).map(Number).sort((a, b) => a - b);
+  const buildings = Object.keys(getActiveApartmentsData()).map(Number).sort((a, b) => a - b);
   populateSelectOptions(buildingSelect, buildings);
   clearAddressSelect(entranceSelect, true);
   clearAddressSelect(floorSelect, true);
@@ -1283,7 +1390,7 @@ function showApartmentResult() {
   const e = entranceSelect.value;
   const f = floorSelect.value;
   const a = apartmentSelect.value;
-  const _bd = APARTMENTS_DATA[Number(b)];
+  const _bd = getActiveApartmentsData()[Number(b)];
   const _ed = _bd && _bd[Number(e)];
   const _fd = _ed && _ed[Number(f)];
   const spec = (_fd && _fd[Number(a)]) || S.a;
@@ -1323,7 +1430,7 @@ buildingSelect.addEventListener("change", () => {
   buildingError.textContent = "";
 
   if (buildingSelect.value) {
-    const bData = APARTMENTS_DATA[Number(buildingSelect.value)];
+    const bData = getActiveApartmentsData()[Number(buildingSelect.value)];
     if (bData) {
       const entrances = Object.keys(bData).map(Number).sort((a, b) => a - b);
       populateSelectOptions(entranceSelect, entrances);
@@ -1344,7 +1451,7 @@ entranceSelect.addEventListener("change", () => {
   buildingError.textContent = "";
 
   if (entranceSelect.value) {
-    const bData = APARTMENTS_DATA[Number(buildingSelect.value)];
+    const bData = getActiveApartmentsData()[Number(buildingSelect.value)];
     const eData = bData && bData[Number(entranceSelect.value)];
     if (eData) {
       const floors = Object.keys(eData).map(Number).sort((a, b) => a - b);
@@ -1365,7 +1472,7 @@ floorSelect.addEventListener("change", () => {
   buildingError.textContent = "";
 
   if (floorSelect.value) {
-    const bData = APARTMENTS_DATA[Number(buildingSelect.value)];
+    const bData = getActiveApartmentsData()[Number(buildingSelect.value)];
     const eData = bData && bData[Number(entranceSelect.value)];
     const fData = eData && eData[Number(floorSelect.value)];
     if (fData) {
@@ -1626,6 +1733,7 @@ projectSelect.addEventListener("change", () => {
   step1Error.classList.add("is-hidden");
   step1Error.textContent = "";
   updateMortgageAvailability();
+  populateAddressSelects();
   if (currentDemoScreen === "project") {
     demoNextBtn.disabled = !projectSelect.value;
   }
