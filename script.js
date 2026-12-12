@@ -1020,15 +1020,14 @@ function openDateCaptchaForMethod() {
   });
 }
 
-// === Binəqədi YK – 839 mənzil siyahısı ===
+// === Şirvan YK – 201 mənzil siyahısı ===
 const S = {
-  a: { rooms: 3, outerArea: "88.9 m²", area: "75.2 m²", price: "101 520 AZN", breakdown: [{ name: "1. Dəhliz", area: "8.0 m²" }, { name: "2. Qonaq otağı", area: "18.5 m²" }, { name: "3. Mətbəx", area: "10.2 m²" }, { name: "4. Yataq otağı", area: "14.0 m²" }, { name: "5. Yataq otağı", area: "12.0 m²" }, { name: "6. San. qovşağı", area: "2.5 m²" }, { name: "7. San. qovşağı", area: "3.5 m²" }, { name: "8. Eyvan", area: "6.5 m²" }] },
-  b: { rooms: 3, outerArea: "91.2 m²", area: "76.7 m²", price: "103 545 AZN", breakdown: [{ name: "1. Dəhliz", area: "8.2 m²" }, { name: "2. Qonaq otağı", area: "19.0 m²" }, { name: "3. Mətbəx", area: "10.5 m²" }, { name: "4. Yataq otağı", area: "14.5 m²" }, { name: "5. Yataq otağı", area: "12.5 m²" }, { name: "6. San. qovşağı", area: "2.5 m²" }, { name: "7. San. qovşağı", area: "3.5 m²" }, { name: "8. Eyvan", area: "6.0 m²" }] },
-  c: { rooms: 3, outerArea: "87.7 m²", area: "73.4 m²", price: "99 090 AZN", breakdown: [{ name: "1. Dəhliz", area: "7.8 m²" }, { name: "2. Qonaq otağı", area: "18.0 m²" }, { name: "3. Mətbəx", area: "10.0 m²" }, { name: "4. Yataq otağı", area: "13.5 m²" }, { name: "5. Yataq otağı", area: "11.8 m²" }, { name: "6. San. qovşağı", area: "2.5 m²" }, { name: "7. San. qovşağı", area: "3.3 m²" }, { name: "8. Eyvan", area: "6.5 m²" }] },
-  d: { rooms: 4, outerArea: "119.5 m²", area: "99 m²", price: "133 650 AZN", breakdown: [{ name: "1. Dəhliz", area: "10.5 m²" }, { name: "2. Qonaq otağı", area: "22.0 m²" }, { name: "3. Mətbəx", area: "12.5 m²" }, { name: "4. Yataq otağı", area: "16.0 m²" }, { name: "5. Yataq otağı", area: "14.0 m²" }, { name: "6. Yataq otağı", area: "13.0 m²" }, { name: "7. San. qovşağı", area: "3.0 m²" }, { name: "8. San. qovşağı", area: "4.0 m²" }, { name: "9. Eyvan", area: "4.0 m²" }] },
-  e: { rooms: 3, outerArea: "85.2 m²", area: "72.9 m²", price: "98 415 AZN", breakdown: [{ name: "1. Dəhliz", area: "7.5 m²" }, { name: "2. Qonaq otağı", area: "17.8 m²" }, { name: "3. Mətbəx", area: "9.8 m²" }, { name: "4. Yataq otağı", area: "13.8 m²" }, { name: "5. Yataq otağı", area: "11.8 m²" }, { name: "6. San. qovşağı", area: "2.5 m²" }, { name: "7. San. qovşağı", area: "3.2 m²" }, { name: "8. Eyvan", area: "6.5 m²" }] },
-  f: { rooms: 5, outerArea: "184.2 m²", area: "156.5 m²", price: "211 275 AZN", breakdown: [{ name: "1. Dəhliz", area: "15.5 m²" }, { name: "2. Qonaq otağı", area: "32.0 m²" }, { name: "3. Mətbəx", area: "18.0 m²" }, { name: "4. Yataq otağı", area: "20.0 m²" }, { name: "5. Yataq otağı", area: "18.0 m²" }, { name: "6. Yataq otağı", area: "16.0 m²" }, { name: "7. Yataq otağı", area: "14.5 m²" }, { name: "8. San. qovşağı", area: "5.0 m²" }, { name: "9. San. qovşağı", area: "6.0 m²" }, { name: "10. Eyvan", area: "7.0 m²" }, { name: "11. Eyvan", area: "4.5 m²" }] },
-  g: { rooms: 3, outerArea: "88.5 m²", area: "74 m²", price: "99 900 AZN", breakdown: [{ name: "1. Dəhliz", area: "8.0 m²" }, { name: "2. Qonaq otağı", area: "18.0 m²" }, { name: "3. Mətbəx", area: "10.0 m²" }, { name: "4. Yataq otağı", area: "13.8 m²" }, { name: "5. Yataq otağı", area: "11.8 m²" }, { name: "6. San. qovşağı", area: "2.5 m²" }, { name: "7. San. qovşağı", area: "3.4 m²" }, { name: "8. Eyvan", area: "6.5 m²" }] },
+  p: { rooms: 2, outerArea: "71.20 m²", area: "57.70 m²", price: "54,815 AZN", breakdown: [{ name: "Xarici perimetr üzrə sahə", area: "71.20 m²" }, { name: "DƏDRX üzrə çıxarış sahəsi", area: "57.70 m²" }] },
+  q: { rooms: 3, outerArea: "88.10 m²", area: "72.80 m²", price: "69,160 AZN", breakdown: [{ name: "Xarici perimetr üzrə sahə", area: "88.10 m²" }, { name: "DƏDRX üzrə çıxarış sahəsi", area: "72.80 m²" }] },
+  r: { rooms: 3, outerArea: "91.50 m²", area: "75.20 m²", price: "71,440 AZN", breakdown: [{ name: "Xarici perimetr üzrə sahə", area: "91.50 m²" }, { name: "DƏDRX üzrə çıxarış sahəsi", area: "75.20 m²" }] },
+  s: { rooms: 3, outerArea: "92.50 m²", area: "76.70 m²", price: "72,865 AZN", breakdown: [{ name: "Xarici perimetr üzrə sahə", area: "92.50 m²" }, { name: "DƏDRX üzrə çıxarış sahəsi", area: "76.70 m²" }] },
+  t: { rooms: 4, outerArea: "120.90 m²", area: "98.70 m²", price: "93,765 AZN", breakdown: [{ name: "Xarici perimetr üzrə sahə", area: "120.90 m²" }, { name: "DƏDRX üzrə çıxarış sahəsi", area: "98.70 m²" }] },
+  u: { rooms: 4, outerArea: "137.10 m²", area: "114.60 m²", price: "108,870 AZN", breakdown: [{ name: "Xarici perimetr üzrə sahə", area: "137.10 m²" }, { name: "DƏDRX üzrə çıxarış sahəsi", area: "114.60 m²" }] },
 };
 
 function _fl(start, end, apts) {
@@ -1038,109 +1037,147 @@ function _fl(start, end, apts) {
 }
 
 const APARTMENTS_DATA = {
-  1: {
-    3: _fl(2, 9, { 1: S.f, 2: S.g }),
-    5: _fl(2, 9, { 1: S.g, 2: S.f }),
-  },
-  2: {
-    7: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
-  },
   5: {
-    17: {
-      6: { 2: S.b, 3: S.b },
-      7: { 2: S.b, 3: S.b },
-      8: { 2: S.b, 3: S.b },
-      11: { 2: S.b, 3: S.b, 4: S.a },
-      12: { 1: S.a, 2: S.b, 3: S.b, 4: S.a },
+    31: { 2: { 1: S.t }, 3: { 1: S.t }, 4: { 1: S.t }, 5: { 1: S.t } },
+    33: { 1: { 1: S.q, 3: S.t }, 6: { 3: S.t }, 7: { 3: S.t } },
+  },
+  6: {
+    35: { 1: { 1: S.t }, 3: { 1: S.t }, 4: { 1: S.t } },
+    37: { 2: { 2: S.p }, 7: { 3: S.t }, 9: { 1: S.q } },
+  },
+  7: {
+    39: {
+      2: { 4: S.r },
+      4: { 2: S.s, 3: S.s, 4: S.r },
+      5: { 2: S.s },
+      6: { 3: S.s },
+      8: { 4: S.r },
+      10: { 3: S.s },
+      12: { 3: S.s },
     },
   },
   8: {
-    612: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
+    41: {
+      1: { 1: S.t, 2: S.t, 3: S.t, 4: S.t, 6: S.t, 7: S.t, 9: S.t },
+      3: { 5: S.q, 6: S.q, 9: S.q },
+    },
+    43: {
+      1: { 1: S.q, 5: S.q, 6: S.q, 8: S.q },
+      2: { 5: S.p, 9: S.p },
+      3: { 1: S.t, 2: S.t, 4: S.t, 5: S.t, 6: S.t, 9: S.t },
+    },
   },
   9: {
-    600: { 1: { 1: S.e, 3: S.d }, 9: { 1: S.e, 3: S.d } },
-    602: { 1: { 1: S.d, 3: S.e }, 9: { 1: S.d, 3: S.e } },
+    45: { 1: { 1: S.t, 2: S.t, 4: S.t, 9: S.t } },
+    47: { 3: { 1: S.t, 2: S.t, 3: S.t, 4: S.t, 5: S.t, 6: S.t, 7: S.t, 8: S.t, 9: S.t } },
+  },
+  11: {
+    55: { 1: { 1: S.t, 5: S.t, 9: S.t }, 3: { 9: S.q } },
+    57: { 3: { 7: S.t, 9: S.t } },
   },
   12: {
-    12: _fl(1, 9, { 1: S.e, 3: S.d }),
-    14: _fl(1, 9, { 1: S.d, 3: S.e }),
-  },
-  13: {
-    11: _fl(1, 9, { 1: S.d, 3: S.e }),
-    13: _fl(1, 9, { 1: S.e, 3: S.d }),
-  },
-  14: {
-    7: Object.assign(
-      { 1: { 1: S.a, 2: S.b }, 2: { 1: S.a, 2: S.b, 3: S.b, 4: S.c } },
-      _fl(3, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a })
-    ),
-  },
-  15: {
-    9: Object.assign(
-      { 2: { 1: S.c, 2: S.b, 3: S.b, 4: S.c } },
-      _fl(3, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a })
-    ),
+    59: { 1: { 3: S.q } },
+    61: { 9: { 3: S.t } },
   },
   16: {
-    10: Object.assign(
-      { 1: { 1: S.b, 2: S.a }, 2: { 1: S.c, 2: S.b, 3: S.b, 4: S.a } },
-      _fl(3, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a })
-    ),
+    111: { 1: { 5: S.u, 6: S.u, 8: S.u, 9: S.u } },
+    113: { 3: { 2: S.u, 4: S.u, 6: S.u, 7: S.u, 9: S.u } },
   },
   17: {
-    21: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
+    115: {
+      3: { 1: S.r },
+      8: { 1: S.r },
+      10: { 4: S.r },
+      11: { 1: S.r },
+      12: { 1: S.r, 4: S.r },
+    },
   },
   18: {
-    23: _fl(1, 9, { 1: S.d, 3: S.e }),
-    25: _fl(1, 9, { 1: S.e, 3: S.d }),
+    105: { 1: { 1: S.t, 2: S.t, 5: S.t, 6: S.t, 7: S.t, 8: S.t, 9: S.t } },
+    107: { 3: { 1: S.t, 3: S.t, 4: S.t, 5: S.t, 6: S.t, 8: S.t, 9: S.t } },
   },
   19: {
-    27: _fl(1, 9, { 1: S.d, 3: S.e }),
-    29: _fl(1, 9, { 1: S.e, 3: S.d }),
+    109: {
+      1: { 1: S.r, 3: S.s, 4: S.r },
+      3: { 2: S.s },
+      9: { 4: S.r },
+      10: { 1: S.r },
+      12: { 1: S.r, 3: S.s, 4: S.r },
+    },
   },
   20: {
-    31: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
+    83: {
+      1: { 4: S.r },
+      2: { 4: S.r },
+      3: { 2: S.s, 4: S.r },
+      5: { 4: S.r },
+      6: { 4: S.r },
+      7: { 3: S.s },
+      8: { 1: S.r },
+      9: { 1: S.r },
+      10: { 1: S.r },
+      11: { 1: S.r },
+      12: { 1: S.r, 4: S.r },
+    },
   },
   21: {
-    33: _fl(1, 9, { 1: S.d, 3: S.e }),
-    35: _fl(1, 9, { 1: S.e, 3: S.d }),
+    85: {
+      1: { 1: S.t }, 2: { 1: S.t }, 3: { 1: S.t },
+      5: { 1: S.t, 3: S.q }, 6: { 1: S.t, 3: S.q }, 9: { 1: S.t, 3: S.q },
+    },
+    87: {
+      1: { 3: S.t }, 2: { 3: S.t }, 5: { 3: S.t }, 7: { 3: S.t },
+      8: { 1: S.q, 3: S.t }, 9: { 1: S.q, 3: S.t },
+    },
   },
   22: {
-    37: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
+    89: {
+      1: { 1: S.t }, 2: { 1: S.t }, 3: { 1: S.t },
+      5: { 1: S.t, 3: S.q },
+      6: { 1: S.t }, 7: { 1: S.t }, 8: { 1: S.t }, 9: { 1: S.t },
+    },
+    91: {
+      1: { 1: S.q, 3: S.t }, 2: { 1: S.q, 3: S.t },
+      4: { 3: S.t }, 6: { 3: S.t }, 7: { 3: S.t }, 8: { 3: S.t },
+      9: { 1: S.q },
+    },
   },
   23: {
-    30: _fl(1, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
+    93: {
+      1: { 1: S.r },
+      2: { 2: S.s, 3: S.s, 4: S.r },
+      4: { 4: S.r },
+      5: { 3: S.s },
+      6: { 3: S.s },
+      8: { 1: S.r },
+      11: { 2: S.s },
+      12: { 2: S.s, 4: S.r },
+    },
   },
   24: {
-    22: _fl(1, 9, { 1: S.d, 3: S.e }),
-    24: _fl(1, 9, { 1: S.e, 3: S.d }),
+    95: {
+      1: { 1: S.t, 3: S.q }, 2: { 1: S.t, 3: S.q },
+      3: { 1: S.t }, 4: { 1: S.t }, 5: { 1: S.t },
+      7: { 1: S.t }, 8: { 1: S.t },
+      9: { 1: S.t, 3: S.q },
+    },
+    97: {
+      1: { 3: S.t }, 2: { 3: S.t },
+      3: { 1: S.q, 3: S.t }, 4: { 1: S.q, 3: S.t }, 5: { 1: S.q, 3: S.t },
+      6: { 1: S.q }, 7: { 1: S.q }, 8: { 1: S.q },
+      9: { 1: S.q, 3: S.t },
+    },
   },
   25: {
-    26: {
-      1: { 3: S.e }, 2: { 3: S.e }, 3: { 3: S.e },
-      4: { 1: S.d, 3: S.e }, 5: { 1: S.d, 3: S.e }, 6: { 1: S.d, 3: S.e },
-      7: { 3: S.e }, 8: { 3: S.e }, 9: { 3: S.e },
+    99: {
+      1: { 1: S.t }, 2: { 1: S.t }, 3: { 1: S.t },
+      5: { 1: S.t }, 6: { 1: S.t },
+      7: { 1: S.t, 3: S.q },
+      8: { 1: S.t }, 9: { 1: S.t },
     },
-    28: {
-      1: { 1: S.e }, 2: { 1: S.e }, 3: { 1: S.e },
-      4: { 1: S.e, 3: S.d }, 5: { 1: S.e, 3: S.d }, 6: { 1: S.e, 3: S.d },
-      7: { 1: S.e, 3: S.d }, 8: { 1: S.e, 3: S.d }, 9: { 1: S.e, 3: S.d },
+    101: {
+      1: { 3: S.t }, 2: { 3: S.t }, 5: { 3: S.t }, 6: { 3: S.t }, 7: { 3: S.t },
     },
-  },
-  26: {
-    32: Object.assign(
-      _fl(1, 6, { 1: S.a, 2: S.b, 3: S.b, 4: S.a }),
-      { 7: { 1: S.a, 2: S.b, 4: S.a } },
-      _fl(8, 12, { 1: S.a, 2: S.b, 3: S.b, 4: S.a })
-    ),
-  },
-  27: {
-    14: _fl(1, 9, { 1: S.d, 3: S.e }),
-    16: _fl(1, 9, { 1: S.e, 3: S.d }),
-  },
-  28: {
-    18: _fl(1, 9, { 1: S.d, 3: S.e }),
-    20: _fl(1, 9, { 1: S.e, 3: S.d }),
   },
 };
 
@@ -1567,9 +1604,28 @@ function closeDemoWizard() {
   loadLeaderboard();
 }
 
+const mortgageLabel = document.getElementById("mortgageLabel");
+const mortgageRadio = document.getElementById("mortgageRadio");
+
+function updateMortgageAvailability() {
+  const val = projectSelect.value;
+  const allowed = val === "Şirvan Yaşayış Kompleksi" || val === "Yevlax Yaşayış Kompleksi";
+  if (mortgageLabel) {
+    mortgageLabel.classList.toggle("payment-option--disabled", !allowed);
+    mortgageLabel.setAttribute("aria-disabled", String(!allowed));
+  }
+  if (mortgageRadio) {
+    mortgageRadio.disabled = !allowed;
+    if (!allowed && mortgageRadio.checked) {
+      mortgageRadio.checked = false;
+    }
+  }
+}
+
 projectSelect.addEventListener("change", () => {
   step1Error.classList.add("is-hidden");
   step1Error.textContent = "";
+  updateMortgageAvailability();
   if (currentDemoScreen === "project") {
     demoNextBtn.disabled = !projectSelect.value;
   }
@@ -1926,6 +1982,7 @@ async function loadLeaderboard() {
   const { data, error } = await window.supabaseClient
     .from("leaderboard_entries")
     .select("id, username, duration_ms, captcha_mode, project_name, payment_method, created_at")
+    .neq("captcha_mode", "Captcha-sız")
     .order("duration_ms", { ascending: true })
     .order("created_at", { ascending: true })
     .limit(20);
