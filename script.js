@@ -1905,6 +1905,20 @@ const headerUsername = document.getElementById("headerUsername");
 const logoutBtn = document.getElementById("logoutBtn");
 const leaderboardBody = document.getElementById("leaderboardBody");
 const leaderboardRefreshBtn = document.getElementById("leaderboardRefreshBtn");
+const leaderboardFilter = document.getElementById("leaderboardFilter");
+
+let activeLeaderboardFilter = "";
+
+if (leaderboardFilter) {
+  leaderboardFilter.addEventListener("click", (e) => {
+    const btn = e.target.closest(".lb-filter-btn");
+    if (!btn) return;
+    activeLeaderboardFilter = btn.dataset.filter;
+    leaderboardFilter.querySelectorAll(".lb-filter-btn").forEach((b) => b.classList.remove("is-active"));
+    btn.classList.add("is-active");
+    loadLeaderboard();
+  });
+}
 
 const SESSION_KEY = "tidaSession";
 const SESSION_TTL = 10 * 60 * 1000;
@@ -2087,10 +2101,16 @@ async function loadLeaderboard() {
     leaderboardRefreshBtn.disabled = true;
   }
 
-  const { data, error } = await window.supabaseClient
+  let query = window.supabaseClient
     .from("leaderboard_entries")
     .select("id, username, duration_ms, captcha_mode, project_name, payment_method, created_at")
-    .neq("captcha_mode", "Captcha-sız")
+    .neq("captcha_mode", "Captcha-sız");
+
+  if (activeLeaderboardFilter) {
+    query = query.eq("captcha_mode", activeLeaderboardFilter);
+  }
+
+  const { data, error } = await query
     .order("duration_ms", { ascending: true })
     .order("created_at", { ascending: true })
     .limit(20);
